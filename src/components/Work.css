@@ -1,0 +1,441 @@
+.work {
+  padding: 6rem 0 2rem !important;
+  scroll-margin-top: 70px;
+  /* glows and the phone may poke past the edges; never cause sideways scroll */
+  overflow-x: clip;
+}
+
+/* ---------- One case study ---------- */
+.case {
+  position: relative;
+  padding: 3rem 0;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* Alternate sides for rhythm */
+.case:nth-of-type(even) .case-copy {
+  order: 2;
+}
+
+/* Pinned while its site scrolls inside the frame (large screens only) */
+@media (min-width: 1025px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .case {
+    height: 230vh;
+    padding: 0;
+  }
+
+  .case-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+  }
+
+  .case-pin > .case-grid {
+    width: min(100% - 2 * var(--gap), var(--container));
+  }
+}
+
+/* ---------- Copy ---------- */
+.case-copy {
+  position: relative;
+  z-index: 1;
+}
+
+/* Big numeral above the badge, tinted with the product's colour */
+.case-number {
+  display: block;
+  margin: 0 0 0.6rem -0.04em;
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--accent) 18%, transparent);
+  user-select: none;
+}
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.case-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.case-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-4);
+  box-shadow: 0 0 10px var(--accent-4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.case-status.is-beta::before {
+  background: #febc2e;
+  box-shadow: 0 0 10px #febc2e;
+}
+
+.case-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.case-pitch {
+  margin: 0 0 1.5rem;
+  max-width: 34rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.case-features {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+}
+
+.case-features li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.case-features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+      center / 62% no-repeat,
+    var(--accent);
+}
+
+.case-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.case-stack span {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-2);
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.case .btn.case-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.case .btn.case-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Browser frame ---------- */
+.case-visual {
+  position: relative;
+}
+
+/* Soft brand-coloured light behind the devices */
+.case-visual::before {
+  content: '';
+  position: absolute;
+  inset: -18% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.browser {
+  display: block;
+  border-radius: 14px;
+  background: #0d111b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  color: inherit;
+}
+
+.browser:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px 14px 0 0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.browser-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.browser-dots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.browser-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.browser-url {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 60%;
+  margin: 0 auto;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.browser-open {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--muted);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.browser:hover .browser-open {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.browser-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+  background: #fff;
+}
+
+.browser-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: translate;
+}
+
+.browser-scrollbar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  width: 5px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.browser-thumb {
+  display: block;
+  width: 100%;
+  height: 40px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.65);
+}
+
+/* "Visit site" pill appears on hover */
+.browser-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  translate: -50% 8px;
+  transition: opacity 0.25s ease, translate 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.browser:hover .browser-hint,
+.browser:focus-visible .browser-hint {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Reduced motion: no scrubbing; the frame scrolls by hand instead */
+.case.is-static .browser-viewport {
+  overflow-y: auto;
+}
+
+.case.is-static .browser-scrollbar {
+  display: none;
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  position: absolute;
+  left: -7%;
+  bottom: -9%;
+  z-index: 3;
+  width: 26%;
+  aspect-ratio: 390 / 844;
+  padding: 6px;
+  border-radius: 28px;
+  background: #05070c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 4px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 1;
+  width: 28%;
+  height: 12px;
+  border-radius: 999px;
+  background: #05070c;
+  translate: -50% 0;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.case:nth-of-type(even) .phone {
+  left: auto;
+  right: -7%;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1024px) {
+  .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case:nth-of-type(even) .case-copy {
+    order: 0;
+  }
+
+  .case-visual {
+    margin: 1rem 0 3.5rem;
+  }
+
+  .phone,
+  .case:nth-of-type(even) .phone {
+    left: auto;
+    right: 3%;
+    bottom: -12%;
+    width: 30%;
+  }
+}
+
+@media (max-width: 768px) {
+  .work {
+    padding: 3rem 0 1rem !important;
+  }
+
+  .case {
+    padding: 2rem 0;
+  }
+
+  .browser-url {
+    max-width: none;
+  }
+
+  .phone,
+  .case:nth-of-type(even) .phone {
+    width: 34%;
+    border-radius: 20px;
+    padding: 4px;
+  }
+
+  .phone img {
+    border-radius: 16px;
+  }
+}

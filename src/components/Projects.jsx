@@ -134,9 +134,9 @@ export default function Projects() {
     <section className="projects" id="projects">
       <div className="container">
         <div className="section-head">
-          <RevealWords as="h2" text="Featured MERN Projects" inView />
+          <RevealWords as="h2" text="What I Can Build For You" inView />
           <Reveal as="p" className="sub" delay={0.15}>
-            Production-ready applications showcasing full-stack capabilities
+            The kinds of full-stack applications I build, from online shops to real-time dashboards
           </Reveal>
         </div>
 

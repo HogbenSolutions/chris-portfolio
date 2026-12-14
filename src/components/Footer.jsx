@@ -19,7 +19,7 @@ export default function Footer() {
                 <a href="#home">Home</a>
               </li>
               <li>
-                <a href="#projects">Projects</a>
+                <a href="#work">Work</a>
               </li>
               <li>
                 <a href="#skills">Skills</a>

@@ -5,13 +5,13 @@ import './Header.css'
 
 const LINKS = [
   { id: 'home', label: 'Home', href: '/#home' },
-  { id: 'projects', label: 'Projects', href: '/#projects' },
+  { id: 'work', label: 'Work', href: '/#work' },
   { id: 'skills', label: 'Skills', href: '/#skills' },
   { id: 'prices', label: 'Prices', href: '/prices' },
   { id: 'contact', label: 'Contact', href: '/#contact' },
 ]
 
-const SECTION_IDS = ['home', 'projects', 'skills', 'contact']
+const SECTION_IDS = ['home', 'work', 'skills', 'contact']
 
 // Which home-page section is crossing the middle of the screen.
 function useActiveSection(enabled) {
