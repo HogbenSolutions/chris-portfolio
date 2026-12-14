@@ -1,0 +1,33 @@
+.statement {
+  padding: clamp(5rem, 16vh, 10rem) var(--gap) !important;
+}
+
+.statement-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.statement-eyebrow::before {
+  content: '';
+  width: 2.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.statement-text {
+  max-width: 1050px;
+  margin: 0;
+  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}

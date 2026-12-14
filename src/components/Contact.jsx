@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Reveal from './fx/Reveal'
+import RevealWords from './fx/RevealWords'
 import './Contact.css'
 
 export default function Contact() {
@@ -62,17 +64,17 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="container">
         <div className="section-head">
-          <h2>Let's Build Something Great</h2>
-          <p className="sub">
+          <RevealWords as="h2" text="Let's Build Something Great" inView />
+          <Reveal as="p" className="sub" delay={0.15}>
             Tell me about your project, timeline, and goals. I'll get back to you with a clear plan and estimate.
-          </p>
+          </Reveal>
         </div>
 
         <div className="contact-grid">
-          <div className="info-card reveal">
+          <Reveal className="info-card">
             <h3>Why Choose Me?</h3>
             <ul className="benefits">
-              <li>
+              <Reveal as="li" delay={0.2}>
                 <span className="icon" aria-label="Lightning bolt icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
@@ -82,8 +84,8 @@ export default function Contact() {
                   <strong>Fast & Responsive</strong>
                   <p>Quick communication and rapid development cycles</p>
                 </div>
-              </li>
-              <li>
+              </Reveal>
+              <Reveal as="li" delay={0.3}>
                 <span className="icon">
                   <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 1L3 5v7c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
@@ -93,8 +95,8 @@ export default function Contact() {
                   <strong>Solid Architecture</strong>
                   <p>Scalable, maintainable code that grows with your business</p>
                 </div>
-              </li>
-              <li>
+              </Reveal>
+              <Reveal as="li" delay={0.4}>
                 <span className="icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -105,8 +107,8 @@ export default function Contact() {
                   <strong>Security First</strong>
                   <p>JWT auth, secure APIs, and best-practice data handling</p>
                 </div>
-              </li>
-              <li>
+              </Reveal>
+              <Reveal as="li" delay={0.5}>
                 <span className="icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polyline points="21 8 21 21 3 21 3 8" />
@@ -118,14 +120,11 @@ export default function Contact() {
                   <strong>Results Focused</strong>
                   <p>Building applications that deliver real business value</p>
                 </div>
-              </li>
+              </Reveal>
             </ul>
-          </div>
+          </Reveal>
 
-          <form 
-            className="contact-form reveal"
-            onSubmit={handleSubmit}
-          >
+          <Reveal as="form" className="contact-form" delay={0.08} onSubmit={handleSubmit}>
             <div className="form-group">
               <input
                 type="text"
@@ -184,17 +183,16 @@ export default function Contact() {
             </button>
 
             {error && (
-              <div className="error-message">
+              <div className="error-message" role="alert">
                 ✗ {error}
               </div>
             )}
-
             {submitted && (
-              <div className="success-message">
+              <div className="success-message" role="status">
                 ✓ Thanks! I'll get back to you soon.
               </div>
             )}
-          </form>
+          </Reveal>
         </div>
       </div>
     </section>

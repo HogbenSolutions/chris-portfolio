@@ -1,99 +1,144 @@
+import { useEffect, useRef } from 'react'
+import Reveal from './fx/Reveal'
+import RevealWords from './fx/RevealWords'
+import SpotlightCard from './fx/SpotlightCard'
+import { useInView, useReducedMotion } from './fx/hooks'
+import { tween } from './fx/spring'
 import './Skills.css'
 
-export default function Skills() {
-  const skills = [
-    {
-      category: 'Frontend',
-      items: [
-        { name: 'React', level: 95 },
-        { name: 'JavaScript/ES6+', level: 92 },
-        { name: 'CSS/Tailwind', level: 90 },
-        { name: 'State Management', level: 88 },
-      ],
-    },
-    {
-      category: 'Backend',
-      items: [
-        { name: 'Node.js/Express', level: 94 },
-        { name: 'RESTful APIs', level: 92 },
-        { name: 'Authentication/JWT', level: 90 },
-        { name: 'Middleware', level: 88 },
-      ],
-    },
-    {
-      category: 'Database',
-      items: [
-        { name: 'MongoDB', level: 93 },
-        { name: 'Mongoose ODM', level: 92 },
-        { name: 'Data Modeling', level: 90 },
-        { name: 'Query Optimization', level: 87 },
-      ],
-    },
-    {
-      category: 'DevOps & Tools',
-      items: [
-        { name: 'Git/GitHub', level: 94 },
-        { name: 'npm/yarn', level: 91 },
-        { name: 'Deployment', level: 85 },
-        { name: 'Debugging', level: 90 },
-      ],
-    },
-  ]
+const skills = [
+  {
+    category: 'Frontend',
+    items: [
+      { name: 'React', level: 95 },
+      { name: 'JavaScript/ES6+', level: 92 },
+      { name: 'CSS/Tailwind', level: 90 },
+      { name: 'State Management', level: 88 },
+    ],
+  },
+  {
+    category: 'Backend',
+    items: [
+      { name: 'Node.js/Express', level: 94 },
+      { name: 'RESTful APIs', level: 92 },
+      { name: 'Authentication/JWT', level: 90 },
+      { name: 'Middleware', level: 88 },
+    ],
+  },
+  {
+    category: 'Database',
+    items: [
+      { name: 'MongoDB', level: 93 },
+      { name: 'Mongoose ODM', level: 92 },
+      { name: 'Data Modeling', level: 90 },
+      { name: 'Query Optimization', level: 87 },
+    ],
+  },
+  {
+    category: 'DevOps & Tools',
+    items: [
+      { name: 'Git/GitHub', level: 94 },
+      { name: 'npm/yarn', level: 91 },
+      { name: 'Deployment', level: 85 },
+      { name: 'Debugging', level: 90 },
+    ],
+  },
+]
 
+const highlights = [
+  {
+    title: 'Full-Stack Development',
+    body: 'From conceptualizing architecture to deploying production applications, I handle every layer of the MERN stack. I write clean, maintainable code with best practices for scalability and performance.',
+  },
+  {
+    title: 'Real-Time Applications',
+    body: 'Building applications with WebSockets, real-time data synchronization, and live collaboration features. Experience with Socket.io and event-driven architecture.',
+  },
+  {
+    title: 'Secure & Scalable',
+    body: 'Implementing JWT authentication, role-based access control, secure API design, and database optimization. Building systems designed to grow with your business.',
+  },
+]
+
+// Bar fills and the number counts up together, once, when it scrolls in.
+function SkillBar({ name, level, delay }) {
+  const ref = useRef(null)
+  const fillRef = useRef(null)
+  const labelRef = useRef(null)
+  const isInView = useInView(ref, { margin: '-20%' })
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (!isInView) return undefined
+    const render = (v) => {
+      if (fillRef.current) fillRef.current.style.transform = `scaleX(${(v / 100).toFixed(4)})`
+      if (labelRef.current) labelRef.current.textContent = `${Math.round(v)}%`
+    }
+    if (reduce) {
+      render(level)
+      return undefined
+    }
+    return tween({ to: level, duration: 1.4, delay, onUpdate: render })
+  }, [isInView, reduce, level, delay])
+
+  return (
+    <div ref={ref} className="skill-item">
+      <div className="skill-header">
+        <span className="skill-name">{name}</span>
+        <span ref={labelRef} className="skill-level" aria-hidden="true">
+          0%
+        </span>
+      </div>
+      <div
+        className="progress-bar"
+        role="progressbar"
+        aria-label={name}
+        aria-valuenow={level}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div ref={fillRef} className="progress-fill" style={{ transform: 'scaleX(0)' }} />
+      </div>
+    </div>
+  )
+}
+
+export default function Skills() {
   return (
     <section className="skills" id="skills">
       <div className="container">
         <div className="section-head">
-          <h2>Skills & Expertise</h2>
-          <p className="sub">Complete MERN stack proficiency with modern development practices</p>
+          <RevealWords as="h2" text="Skills & Expertise" inView />
+          <Reveal as="p" className="sub" delay={0.15}>
+            Complete MERN stack proficiency with modern development practices
+          </Reveal>
         </div>
 
         <div className="skills-grid">
-          {skills.map((skillGroup) => (
-            <div key={skillGroup.category} className="skill-group reveal">
-              <h3 className="group-title">{skillGroup.category}</h3>
-
+          {skills.map((group, gi) => (
+            <SpotlightCard
+              key={group.category}
+              className="skill-group"
+              reveal
+              revealDelay={(gi % 2) * 0.08}
+            >
+              <h3 className="group-title">{group.category}</h3>
               <div className="skill-items">
-                {skillGroup.items.map((skill) => (
-                  <div key={skill.name} className="skill-item">
-                    <div className="skill-header">
-                      <span className="skill-name">{skill.name}</span>
-                      <span className="skill-level">{skill.level}%</span>
-                    </div>
-                    <div className="progress-bar">
-                      <div
-                        className="progress-fill"
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
+                {group.items.map((skill, si) => (
+                  <SkillBar key={skill.name} name={skill.name} level={skill.level} delay={0.15 + si * 0.1} />
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
 
         <div className="skills-highlight">
-          <div className="highlight-card reveal">
-            <h3>Full-Stack Development</h3>
-            <p>
-              From conceptualizing architecture to deploying production applications, I handle every layer of the MERN stack. I write clean, maintainable code with best practices for scalability and performance.
-            </p>
-          </div>
-
-          <div className="highlight-card reveal">
-            <h3>Real-Time Applications</h3>
-            <p>
-              Building applications with WebSockets, real-time data synchronization, and live collaboration features. Experience with Socket.io and event-driven architecture.
-            </p>
-          </div>
-
-          <div className="highlight-card reveal">
-            <h3>Secure & Scalable</h3>
-            <p>
-              Implementing JWT authentication, role-based access control, secure API design, and database optimization. Building systems designed to grow with your business.
-            </p>
-          </div>
+          {highlights.map((h, i) => (
+            <SpotlightCard key={h.title} className="highlight-card" reveal revealDelay={i * 0.08}>
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+            </SpotlightCard>
+          ))}
         </div>
       </div>
     </section>

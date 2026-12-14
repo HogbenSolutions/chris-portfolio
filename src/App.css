@@ -11,52 +11,38 @@ main {
   z-index: 1;
 }
 
-.sticky-cta {
+.sticky-cta-wrap {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
   z-index: 100;
+  animation: cta-in 0.55s var(--ease-spring) both;
+}
+
+.sticky-cta-wrap.is-leaving {
+  animation: cta-out 0.25s ease both;
+}
+
+@keyframes cta-in {
+  from { opacity: 0; translate: 0 30px; scale: 0.85; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes cta-out {
+  to { opacity: 0; translate: 0 30px; scale: 0.85; }
+}
+
+.sticky-cta {
   padding: 12px 20px;
   border-radius: 50px;
   background: rgba(88, 166, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: none;
-  transition: all 0.3s ease, opacity 0.5s ease;
-  opacity: 1;
-  animation: slideIn 0.5s ease-out;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeOutAnimation {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.sticky-cta.envelope-out {
-  animation: fadeOutAnimation 0.5s ease-out forwards;
-  pointer-events: none;
-}
-
-.sticky-cta:hover {
-  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(88, 166, 255, 0.2);
 }
 
 @media (max-width: 768px) {
-  .sticky-cta {
+  .sticky-cta-wrap {
     display: none !important;
   }
 }
