@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 
 # Netlify/Deno lockfile
 deno.lock
+
+# macOS Finder metadata
+.DS_Store
