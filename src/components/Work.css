@@ -18,7 +18,12 @@
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-/* Alternate sides for rhythm */
+/* Alternate sides for rhythm: swap the column widths too, so the
+   preview always gets the wide column */
+.case:nth-of-type(even) .case-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
 .case:nth-of-type(even) .case-copy {
   order: 2;
 }
@@ -394,7 +399,8 @@
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1024px) {
-  .case-grid {
+  .case-grid,
+  .case:nth-of-type(even) .case-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
