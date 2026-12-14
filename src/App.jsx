@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Statement from './components/Statement'
+import Work from './components/Work'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
@@ -64,6 +65,7 @@ function MainLayout() {
           <Marquee items={TECH_ROW_2} baseVelocity={-45} variant="outline" ariaHidden />
         </section>
         <Statement />
+        <Work />
         <Projects />
         <Skills />
         <Contact />
