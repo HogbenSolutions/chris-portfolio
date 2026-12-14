@@ -1,0 +1,56 @@
+import { useRef } from 'react'
+import { useInView } from './hooks'
+
+/**
+ * Headline whose words rise out of a mask one after another, either on
+ * load or (with `inView`) when it scrolls into view. The animation itself
+ * is CSS; see .rw in fx.css.
+ *
+ * Screen readers get the plain sentence; the animated words are aria-hidden.
+ * `segments` lets part of the line carry its own class, e.g.
+ *   [{ text: 'Web apps' }, { text: 'that scale', className: 'gradient' }]
+ */
+export default function RevealWords({
+  as: Tag = 'span',
+  text,
+  segments,
+  className = '',
+  delay = 0,
+  stagger = 0.06,
+  inView = false,
+}) {
+  const ref = useRef(null)
+  const seen = useInView(ref, { margin: '-10%' })
+  const visible = !inView || seen
+
+  const parts = segments ?? [{ text }]
+  const fullText = parts.map((p) => p.text).join(' ')
+  const words = parts.flatMap((p) =>
+    p.text
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => ({ w, className: p.className }))
+  )
+
+  return (
+    <Tag
+      ref={ref}
+      className={`rw${visible ? ' is-visible' : ''} ${className}`.trim()}
+      style={{ '--rw-delay': `${delay}s`, '--rw-stagger': `${stagger}s` }}
+    >
+      <span className="sr-only">{fullText}</span>
+      <span aria-hidden="true">
+        {words.map(({ w, className: wordClass }, i) => (
+          <span key={i}>
+            <span className="rw-mask">
+              <span className={wordClass ? `rw-word ${wordClass}` : 'rw-word'} style={{ '--i': i }}>
+                {w}
+              </span>
+            </span>
+            {i < words.length - 1 ? ' ' : null}
+          </span>
+        ))}
+      </span>
+    </Tag>
+  )
+}

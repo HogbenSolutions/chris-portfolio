@@ -46,7 +46,7 @@
 }
 
 .hero-content {
-  animation: fadeInUp 0.8s ease-out;
+  will-change: translate, opacity;
 }
 
 .kicker {
@@ -74,12 +74,12 @@
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0 0 1.5rem 0;
+  font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  margin: 0 0 1.75rem 0;
   color: var(--text);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.025em;
 }
 
 .gradient {
@@ -124,6 +124,7 @@
 }
 
 .badge {
+  transition: translate 0.2s ease;
   padding: 8px 16px;
   border-radius: 6px;
   background: rgba(88, 166, 255, 0.08);
@@ -133,40 +134,71 @@
   font-weight: 500;
 }
 
-/* Code block */
+/* Code window column */
 .hero-visual {
-  animation: fadeInUp 0.8s ease-out 0.1s backwards;
+  will-change: translate, scale;
 }
 
-.code-block {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(124, 92, 255, 0.2);
+.badge:hover {
+  translate: 0 -3px;
 }
 
-.code-header {
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--muted);
-  font-family: 'Monaco', 'Courier New', monospace;
+/* Arrow nudges forward on hover */
+.btn-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.code-block pre {
-  padding: 1.5rem;
-  margin: 0;
-  overflow-x: auto;
-  font-family: 'Monaco', 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--accent-2);
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
-.code-block code {
-  background: none;
+/* Scroll cue */
+.scroll-cue-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.scroll-cue {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 42px;
+  border-radius: 14px;
+  border: 2px solid rgba(230, 237, 243, 0.3);
+  transition: border-color 0.3s ease;
+}
+
+.scroll-cue:hover {
+  border-color: var(--accent);
+}
+
+.scroll-cue-wheel {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  animation: scroll-wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -177,11 +209,7 @@
 
   .hero-visual {
     order: -1;
-  }
-
-  .code-block pre {
-    font-size: 0.8rem;
-    padding: 1rem;
+    margin-bottom: 4.5rem;
   }
 }
 
@@ -192,7 +220,7 @@
   }
 
   .hero-title {
-    font-size: 1.8rem;
+    font-size: 2.3rem;
   }
 
   .hero-lead {
@@ -203,6 +231,7 @@
     flex-direction: column;
   }
 
+  .hero-cta .magnetic,
   .hero-cta .btn {
     width: 100%;
     justify-content: center;
