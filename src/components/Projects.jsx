@@ -55,6 +55,17 @@ const projects = [
 // Transitions API morphs one into the other.
 const MORPH_NAME = 'project-surface'
 const EXIT_MS = 260
+
+// Tells the CSS which way the morph is going (timings differ), for its duration.
+function runMorph(direction, update) {
+  const root = document.documentElement
+  root.dataset.morph = direction
+  const transition = document.startViewTransition(update)
+  transition.finished.finally(() => {
+    if (root.dataset.morph === direction) delete root.dataset.morph
+  })
+  return transition
+}
 const pad = (n) => String(n).padStart(2, '0')
 
 function scrollToContactForm() {
@@ -86,9 +97,10 @@ export default function Projects() {
       show()
       return
     }
-    // Old snapshot: the card carries the name. New snapshot: the dialog does.
+    // Old snapshot: the card carries the name. New snapshot: the dialog does
+    // (and the card itself is hidden, so there's only ever one copy).
     card.style.setProperty('view-transition-name', MORPH_NAME)
-    document.startViewTransition(() => {
+    runMorph('open', () => {
       card.style.removeProperty('view-transition-name')
       flushSync(show)
     })
@@ -106,7 +118,7 @@ export default function Projects() {
         setTimeout(finish, morphing ? 0 : EXIT_MS)
         return
       }
-      const transition = document.startViewTransition(() => {
+      const transition = runMorph('close', () => {
         flushSync(() => setOpenId(null))
         card?.style.setProperty('view-transition-name', MORPH_NAME)
       })
@@ -134,7 +146,7 @@ export default function Projects() {
               <SpotlightCard
                 as="article"
                 tilt={5}
-                className="project-card"
+                className={openId === project.id ? 'project-card is-open' : 'project-card'}
                 data-cursor
                 onClick={(e) => open(project.id, e.currentTarget)}
               >

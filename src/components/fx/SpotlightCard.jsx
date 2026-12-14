@@ -3,6 +3,11 @@ import { useInView, useReducedMotion } from './hooks'
 import { useSpring } from './spring'
 
 const TILT_SPRING = { stiffness: 220, damping: 22, mass: 0.6 }
+// Tilting cards always keep a 3D transform, even flat. Dropping it when the
+// tilt settles makes the browser re-render the card's text, a visible snap.
+const tiltTransform = (x, y) =>
+  `perspective(1000px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`
+const FLAT = tiltTransform(0, 0)
 
 /**
  * A surface with a light that follows the pointer and a glowing edge.
@@ -26,15 +31,12 @@ export default function SpotlightCard({
   const reduce = useReducedMotion()
   const seen = useInView(ref)
   const angle = useRef({ x: 0, y: 0 })
+  const canTilt = tilt > 0 && !reduce
 
   const applyTilt = () => {
     const el = ref.current
     if (!el) return
-    const { x, y } = angle.current
-    el.style.transform =
-      Math.abs(x) < 0.01 && Math.abs(y) < 0.01
-        ? ''
-        : `perspective(1000px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`
+    el.style.transform = tiltTransform(angle.current.x, angle.current.y)
   }
   const rotateX = useSpring((v) => {
     angle.current.x = v
@@ -53,7 +55,7 @@ export default function SpotlightCard({
       const py = (e.clientY - r.top) / r.height
       el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
       el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
-      if (tilt > 0 && !reduce && e.pointerType === 'mouse') {
+      if (canTilt && e.pointerType === 'mouse') {
         rotateY.set((px - 0.5) * tilt * 2)
         rotateX.set((0.5 - py) * tilt * 2)
       }
@@ -69,12 +71,15 @@ export default function SpotlightCard({
 
   let classes = `spotlight ${className}`.trim()
   if (reveal) classes += seen ? ' reveal is-visible' : ' reveal'
+  let styles = style
+  if (canTilt) styles = { transform: FLAT, ...styles }
+  if (reveal) styles = { '--reveal-delay': `${revealDelay}s`, ...styles }
 
   return (
     <Tag
       ref={ref}
       className={classes}
-      style={reveal ? { '--reveal-delay': `${revealDelay}s`, ...style } : style}
+      style={styles}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       {...rest}

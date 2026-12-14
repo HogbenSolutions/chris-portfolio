@@ -305,28 +305,53 @@
 }
 
 /* ---------- Card <-> dialog morph (View Transitions API) ---------- */
-::view-transition-group(project-surface) {
-  animation-duration: 0.55s;
-  animation-timing-function: var(--ease-out);
+/* While its dialog is open the card leaves an empty slot, so the morph
+   never shows two copies of it. */
+.project-card.is-open {
+  visibility: hidden;
 }
 
-/* Scale both snapshots uniformly to the morphing box instead of stretching,
-   and clip whatever spills past its edges */
+/* The morph itself is a solid rounded panel that grows or shrinks between
+   the card and the dialog. */
+::view-transition-group(project-surface) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+  border-radius: 20px;
+  overflow: clip;
+  background: #131927;
+  box-shadow:
+    inset 0 0 0 1px rgba(88, 166, 255, 0.28),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Show both snapshots at their real size, pinned top-left and clipped by the
+   panel, instead of stretching text. */
 ::view-transition-old(project-surface),
 ::view-transition-new(project-surface) {
+  width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top left;
+  object-fit: none;
+  object-position: left top;
   overflow: clip;
-  border-radius: 20px;
 }
 
-::view-transition-old(project-surface) {
-  animation: fx-fade-out 0.25s ease both;
+/* Opening: the card's content clears out before the dialog's arrives. */
+html[data-morph='open']::view-transition-old(project-surface) {
+  animation: fx-fade-out 0.15s ease both;
 }
 
-::view-transition-new(project-surface) {
-  animation: fx-fade-in 0.3s ease both;
+html[data-morph='open']::view-transition-new(project-surface) {
+  animation: fx-fade-in 0.2s ease 0.1s both;
+}
+
+/* Closing: the dialog's content goes at once; the card's appears as the
+   panel lands in its slot. */
+html[data-morph='close']::view-transition-old(project-surface) {
+  animation: fx-fade-out 0.12s ease both;
+}
+
+html[data-morph='close']::view-transition-new(project-surface) {
+  animation: fx-fade-in 0.22s ease 0.26s both;
 }
 
 ::view-transition-old(root),
