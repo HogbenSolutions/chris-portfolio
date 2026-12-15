@@ -25,16 +25,16 @@ export default function Footer() {
             <h4>Links</h4>
             <ul>
               <li>
-                <a href="#home">Home</a>
+                <a href="/#home">Home</a>
               </li>
               <li>
-                <a href="#work">Work</a>
+                <a href="/#work">Work</a>
               </li>
               <li>
-                <a href="#skills">Skills</a>
+                <a href="/#skills">Skills</a>
               </li>
               <li>
-                <a href="#contact">Contact</a>
+                <a href="/#contact">Contact</a>
               </li>
             </ul>
           </div>
