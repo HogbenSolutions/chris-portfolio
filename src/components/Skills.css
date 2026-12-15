@@ -114,9 +114,36 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   height: 100%;
   display: grid;
-  grid-template-rows: 3rem 1fr;
+  grid-template-rows: auto 3rem 1fr;
   gap: 1rem;
   align-items: start;
+}
+
+.highlight-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--accent-2);
+  background: linear-gradient(135deg, rgba(88, 166, 255, 0.16), rgba(57, 221, 140, 0.08));
+  border: 1px solid rgba(88, 166, 255, 0.22);
+}
+
+.highlight-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Each line draws in turn as the card appears */
+.highlight-card.is-visible .draw path {
+  animation: fx-draw 1.1s var(--ease-out)
+    calc(var(--reveal-delay, 0s) + 0.35s + var(--k, 0) * 0.18s) both;
+}
+
+.highlight-card.is-quick .draw path {
+  animation-duration: 0.3s;
+  animation-delay: 0s;
 }
 
 .highlight-card:hover {

@@ -5,7 +5,7 @@ import SpotlightCard from './fx/SpotlightCard'
 import Magnetic from './fx/Magnetic'
 import useMediaQuery from './fx/useMediaQuery'
 import { useReducedMotion } from './fx/hooks'
-import { clamp, scrollProgress, useScrollY } from './fx/scroll'
+import { clamp, scrollProgress, useScrollScrub } from './fx/scroll'
 import './Work.css'
 
 // Real products, described only with what can be seen on the live sites.
@@ -85,15 +85,19 @@ function WorkCase({ project, index }) {
   const pinned = useMediaQuery(PIN_QUERY) && !reduce
   const titleId = `case-${project.id}-title`
 
-  // Scroll the site's screenshot through the browser frame as the page scrolls.
-  const update = () => {
-    const shot = shotRef.current
-    const viewport = viewportRef.current
-    if (reduce || !shot || !viewport || !caseRef.current || !visualRef.current) return
-
-    const p = pinned
+  // How far through the case the page has scrolled, from 0 to 1.
+  const measure = () => {
+    if (reduce || !caseRef.current || !visualRef.current) return null
+    return pinned
       ? scrollProgress(caseRef.current, 0, 1) // through the pinned stretch
       : scrollProgress(visualRef.current, 1, 0) // as the frame crosses the screen
+  }
+
+  // Scroll the site's screenshot through the browser frame to match.
+  const render = (p) => {
+    const shot = shotRef.current
+    const viewport = viewportRef.current
+    if (reduce || !shot || !viewport) return
     // Hold briefly at the top and bottom of the site.
     const t = pinned ? clamp((p - 0.05) / 0.85, 0, 1) : clamp((p - 0.25) / 0.5, 0, 1)
 
@@ -108,7 +112,8 @@ function WorkCase({ project, index }) {
     }
     if (phoneRef.current) phoneRef.current.style.translate = `0 ${((0.5 - p) * 80).toFixed(1)}px`
   }
-  useScrollY(update)
+  // Glides after the scroll, so a fast flick doesn't jump the screenshot.
+  const scrub = useScrollScrub(measure, render)
 
   useEffect(() => {
     if (!reduce) return
@@ -211,7 +216,7 @@ function WorkCase({ project, index }) {
                   alt={`The ${project.name} homepage`}
                   loading="lazy"
                   decoding="async"
-                  onLoad={update}
+                  onLoad={() => render(scrub.get())}
                 />
                 <span className="browser-scrollbar" aria-hidden="true">
                   <span ref={thumbRef} className="browser-thumb" />

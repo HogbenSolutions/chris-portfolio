@@ -36,24 +36,18 @@ function scrollToContactForm(e) {
 
 function MainLayout() {
   // The floating button appears once the hero's own CTA has scrolled away,
-  // and steps aside while the contact form itself is on screen.
-  const [pastHero, setPastHero] = useState(() => window.scrollY > window.innerHeight * 0.6)
-  const [contactVisible, setContactVisible] = useState(false)
+  // and goes once the contact section comes into view: from there down
+  // (the form, then the footer) it would only point back up the page.
+  const [showCta, setShowCta] = useState(false)
 
-  useScrollY((y) => setPastHero(y > window.innerHeight * 0.6))
-
-  useEffect(() => {
+  useScrollY((y) => {
+    const vh = window.innerHeight
     const contact = document.getElementById('contact')
-    if (!contact) return undefined
-    const observer = new IntersectionObserver(
-      ([entry]) => setContactVisible(entry.isIntersecting),
-      { threshold: 0.3 }
-    )
-    observer.observe(contact)
-    return () => observer.disconnect()
-  }, [])
+    const reachedContact = !!contact && contact.getBoundingClientRect().top < vh * 0.7
+    setShowCta(y > vh * 0.6 && !reachedContact)
+  })
 
-  const cta = usePresence(pastHero && !contactVisible, 250)
+  const cta = usePresence(showCta, 250)
 
   return (
     <>

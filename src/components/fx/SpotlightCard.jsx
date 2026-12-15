@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useInView, useReducedMotion } from './hooks'
+import { entranceClass, useEntrance, useReducedMotion } from './hooks'
 import { useSpring } from './spring'
 
 const TILT_SPRING = { stiffness: 220, damping: 22, mass: 0.6 }
@@ -29,7 +29,7 @@ export default function SpotlightCard({
 }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
-  const seen = useInView(ref)
+  const entrance = useEntrance(ref)
   const angle = useRef({ x: 0, y: 0 })
   const canTilt = tilt > 0 && !reduce
 
@@ -70,7 +70,7 @@ export default function SpotlightCard({
   }
 
   let classes = `spotlight ${className}`.trim()
-  if (reveal) classes += seen ? ' reveal is-visible' : ' reveal'
+  if (reveal) classes += ` reveal${entranceClass(entrance)}`
   let styles = style
   if (canTilt) styles = { transform: FLAT, ...styles }
   if (reveal) styles = { '--reveal-delay': `${revealDelay}s`, ...styles }

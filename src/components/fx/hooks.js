@@ -1,36 +1,47 @@
 import { useEffect, useState } from 'react'
 import useMediaQuery from './useMediaQuery'
+import { isScrollingFast, trackScrollSpeed } from './scroll'
 
 export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)')
 
+const HIDDEN = { visible: false, quick: false }
+
 /**
- * Becomes true once the element's top edge has risen `margin` above the
- * bottom of the screen ('-12%' = 12% of the screen height above it).
- * Works for elements of any height.
+ * Decides when an element plays its entrance: once its top edge has risen
+ * `margin` above the bottom of the screen ('-12%' = 12% of the screen
+ * height). Works for elements of any height.
+ *
+ * `quick` is true when the visitor is skimming (scrolling fast) or the
+ * element is already above the screen, e.g. after a reload part-way down.
+ * Entrances then play in a fraction of the time, so the content is in
+ * place by the time the page stops moving.
  */
-export function useInView(ref, { margin = '-12%', once = true } = {}) {
-  const [inView, setInView] = useState(false)
+export function useEntrance(ref, { margin = '-12%' } = {}) {
+  const [state, setState] = useState(HIDDEN)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return undefined
+    trackScrollSpeed()
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true)
-          if (once) observer.disconnect()
-        } else if (!once) {
-          setInView(false)
-        }
+        const passed = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0
+        if (!entry.isIntersecting && !passed) return
+        setState({ visible: true, quick: passed || isScrollingFast() })
+        observer.disconnect()
       },
       { rootMargin: `0px 0px ${margin} 0px` }
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [ref, margin, once])
+  }, [ref, margin])
 
-  return inView
+  return state
 }
+
+/** The class names for an element using useEntrance. */
+export const entranceClass = ({ visible, quick }) =>
+  visible ? (quick ? ' is-visible is-quick' : ' is-visible') : ''
 
 /**
  * Keeps something on screen for `exitMs` after `show` turns false, so it

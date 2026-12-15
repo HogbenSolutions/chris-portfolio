@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react'
-import { clamp, scrollProgress, useScrollY } from './scroll'
+import { useReducedMotion } from './hooks'
+import { clamp, scrollProgress, useScrollScrub } from './scroll'
 
 const DIM = 0.14
 
@@ -23,17 +24,19 @@ function parse(text) {
   return words
 }
 
-/** Paragraph whose words light up one by one as it scrolls through view. */
+/**
+ * Paragraph whose words light up one by one as it scrolls through view.
+ * The fill glides after the scroll position, so a fast flick still reads.
+ */
 export default function ScrollFillText({ text, className = '', as: Tag = 'p' }) {
   const ref = useRef(null)
   const wordRefs = useRef([])
   const lastOpacity = useRef([])
   const words = useMemo(() => parse(text), [text])
   const plain = words.map((w) => w.text).join(' ')
+  const reduce = useReducedMotion()
 
-  useScrollY(() => {
-    if (!ref.current) return
-    const progress = scrollProgress(ref.current, 0.85, 0.6)
+  const render = (progress) => {
     const n = words.length
     wordRefs.current.forEach((span, i) => {
       if (!span) return
@@ -47,6 +50,9 @@ export default function ScrollFillText({ text, className = '', as: Tag = 'p' }) 
         span.style.opacity = String(opacity)
       }
     })
+  }
+  useScrollScrub(() => (ref.current ? scrollProgress(ref.current, 0.85, 0.6) : null), render, {
+    smooth: !reduce,
   })
 
   return (

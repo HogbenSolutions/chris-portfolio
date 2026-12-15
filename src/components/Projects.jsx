@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import Reveal from './fx/Reveal'
 import RevealWords from './fx/RevealWords'
@@ -81,6 +81,8 @@ export default function Projects() {
   const [shownId, setShownId] = useState(null)
   const [morphing, setMorphing] = useState(false)
   const cardRef = useRef(null)
+  const gridRef = useRef(null)
+  const columns = useColumnCount(gridRef)
   // When morphing, the browser animates the close, so unmount straight away.
   const { mounted, leaving } = usePresence(openId !== null, morphing ? 0 : EXIT_MS)
   const shown = mounted ? projects.find((p) => p.id === shownId) : null
@@ -140,9 +142,9 @@ export default function Projects() {
           </Reveal>
         </div>
 
-        <ul className="projects-grid">
+        <ul ref={gridRef} className="projects-grid">
           {projects.map((project, i) => (
-            <Reveal as="li" key={project.id} className="project-item" delay={(i % 3) * 0.08}>
+            <Reveal as="li" key={project.id} className="project-item" delay={(i % columns) * 0.1}>
               <SpotlightCard
                 as="article"
                 tilt={5}
@@ -192,6 +194,24 @@ export default function Projects() {
       )}
     </section>
   )
+}
+
+// How many columns the grid is showing, so cards can deal in left to right.
+function useColumnCount(ref) {
+  const [columns, setColumns] = useState(3)
+  useEffect(() => {
+    const grid = ref.current
+    if (!grid) return undefined
+    const measure = () => {
+      const count = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length
+      setColumns(Math.max(1, count))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(grid)
+    return () => observer.disconnect()
+  }, [ref])
+  return columns
 }
 
 function ProjectModal({ project, index, morphing, leaving, onClose, onStart }) {

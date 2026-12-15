@@ -1,4 +1,18 @@
 /* ---------- Motion tokens ---------- */
+/* Per-element entrance timing. Not inherited, so a parent that appears
+   quickly doesn't rush the children inside it. */
+@property --fx-dur {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 0.7s;
+}
+
+@property --fx-delay-scale {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
 :root {
   /* Fast start, long gentle settle */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -36,6 +50,10 @@
   to { translate: 0 0; rotate: 0deg; }
 }
 
+@keyframes fx-draw {
+  to { stroke-dashoffset: 0; }
+}
+
 /* ---------- Entrances ---------- */
 /* Plays on load; stagger with --d */
 .fx-intro {
@@ -52,7 +70,14 @@
 }
 
 .reveal.is-visible {
-  animation: fx-fade-up 0.8s var(--ease-out) var(--reveal-delay, 0s) both;
+  animation: fx-fade-up var(--fx-dur, 0.7s) var(--ease-out)
+    calc(var(--reveal-delay, 0s) * var(--fx-delay-scale, 1)) both;
+}
+
+/* Skimming past (see useEntrance): short, and no waiting on delays */
+.is-quick {
+  --fx-dur: 0.3s;
+  --fx-delay-scale: 0;
 }
 
 /* ---------- Utilities ---------- */
@@ -152,8 +177,13 @@
 }
 
 .rw.is-visible .rw-word {
-  animation: fx-rise 0.9s var(--ease-out)
-    calc(var(--rw-delay, 0s) + var(--i, 0) * var(--rw-stagger, 0.06s)) both;
+  animation: fx-rise var(--rw-dur, 0.8s) var(--ease-out)
+    calc((var(--rw-delay, 0s) + var(--i, 0) * var(--rw-stagger, 0.06s)) * var(--rw-scale, 1)) both;
+}
+
+.rw.is-quick {
+  --rw-dur: 0.35s;
+  --rw-scale: 0.2;
 }
 
 /* Gradient headings: paint the gradient per word, because background-clip
@@ -217,6 +247,13 @@
 .spotlight:hover::before,
 .spotlight:hover::after {
   opacity: 1;
+}
+
+/* ---------- Self-drawing line icons ----------
+   Give each path pathLength="1"; a parent decides when it draws. */
+.draw path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.05;
 }
 
 /* ---------- Magnetic ---------- */
