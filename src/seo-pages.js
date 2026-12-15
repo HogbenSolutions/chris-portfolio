@@ -9,9 +9,9 @@ export const SITE_URL = 'https://www.hogben.solutions'
 export const PAGES = {
   '/': {
     // Must match index.html, which is the home page's HTML.
-    title: 'Christopher Hogben | Full-Stack MERN Developer | Hire Now',
+    title: 'Christopher Hogben | Full-Stack Web Developer in Kent',
     description:
-      'Full-stack MERN developer specializing in building scalable web applications. MongoDB, Express, React, Node.js expertise. Available for hire in Kent.',
+      'Full-stack web developer based in Kent. I build and host websites and web apps for small businesses and startups, from booking systems to online shops.',
   },
   '/prices': {
     title: 'Website Pricing | Christopher Hogben',

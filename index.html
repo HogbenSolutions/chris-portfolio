@@ -1,56 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f1117" />
   <meta name="color-scheme" content="dark" />
-  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dy8oze8dn/image/upload/v1768744961/logo-favicon_ntxcz2.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.hogben.solutions/" />
-  <link rel="preload" as="image" href="/images/home-bg.png" />
+  <link rel="preload" as="image" type="image/webp" href="/images/home-bg.webp" />
   
-  <title>Christopher Hogben | Full-Stack MERN Developer | Hire Now</title>
+  <title>Christopher Hogben | Full-Stack Web Developer in Kent</title>
   <meta
     name="description"
-    content="Full-stack MERN developer specializing in building scalable web applications. MongoDB, Express, React, Node.js expertise. Available for hire in Kent."
+    content="Full-stack web developer based in Kent. I build and host websites and web apps for small businesses and startups, from booking systems to online shops."
   />
   <meta name="keywords" content="MERN developer, full-stack developer, React developer, Node.js developer, Kent developer, web developer for hire" />
   <meta name="author" content="Christopher Hogben" />
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hogben Solutions" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://www.hogben.solutions/" />
-  <meta property="og:title" content="Christopher Hogben | Full-Stack MERN Developer" />
-  <meta property="og:description" content="Full-stack MERN developer building modern web applications. MongoDB, Express, React, Node.js." />
+  <meta property="og:title" content="Christopher Hogben | Full-Stack Web Developer in Kent" />
+  <meta property="og:description" content="Full-stack web developer based in Kent. I build and host websites and web apps for small businesses and startups, from booking systems to online shops." />
   <meta property="og:image" content="https://res.cloudinary.com/dy8oze8dn/image/upload/v1755921732/Self_Portrait_qdcjdd.jpg" />
-  <meta property="og:image:alt" content="Christopher Hogben - MERN Stack Developer" />
+  <meta property="og:image:alt" content="Christopher Hogben, full-stack web developer" />
   
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://www.hogben.solutions/" />
-  <meta name="twitter:title" content="Christopher Hogben | Full-Stack MERN Developer" />
-  <meta name="twitter:description" content="Full-stack MERN developer building modern web applications with MongoDB, Express, React, and Node.js." />
+  <meta name="twitter:title" content="Christopher Hogben | Full-Stack Web Developer in Kent" />
+  <meta name="twitter:description" content="Full-stack web developer based in Kent. I build and host websites and web apps for small businesses and startups, from booking systems to online shops." />
   <meta name="twitter:image" content="https://res.cloudinary.com/dy8oze8dn/image/upload/v1755921732/Self_Portrait_qdcjdd.jpg" />
   
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Christopher Hogben",
-    "jobTitle": "Full-Stack MERN Developer",
-    "url": "https://www.hogben.solutions/",
-    "sameAs": [
-      "https://github.com/HogbenSolutions",
-      "https://www.linkedin.com/in/christopher-hogben-b79932283"
-    ],
-    "image": "https://res.cloudinary.com/dy8oze8dn/image/upload/v1755921732/Self_Portrait_qdcjdd.jpg",
-    "description": "Full-stack MERN developer specializing in building scalable web applications",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kent",
-      "addressCountry": "GB"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.hogben.solutions/#website",
+        "url": "https://www.hogben.solutions/",
+        "name": "Hogben Solutions",
+        "alternateName": "Hogben.Solutions",
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://www.hogben.solutions/#business"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.hogben.solutions/#business",
+        "name": "Hogben Solutions",
+        "url": "https://www.hogben.solutions/",
+        "image": "https://res.cloudinary.com/dy8oze8dn/image/upload/v1755921732/Self_Portrait_qdcjdd.jpg",
+        "description": "Websites and web apps for small businesses and startups: design, build and hosting.",
+        "founder": {
+          "@id": "https://www.hogben.solutions/#person"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Kent",
+          "addressCountry": "GB"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Kent"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.hogben.solutions/#person",
+        "name": "Christopher Hogben",
+        "jobTitle": "Full-Stack Web Developer",
+        "url": "https://www.hogben.solutions/",
+        "image": "https://res.cloudinary.com/dy8oze8dn/image/upload/v1755921732/Self_Portrait_qdcjdd.jpg",
+        "worksFor": {
+          "@id": "https://www.hogben.solutions/#business"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Kent",
+          "addressCountry": "GB"
+        },
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "TypeScript",
+          "Stripe",
+          "Google Calendar API",
+          "Mapbox"
+        ],
+        "sameAs": [
+          "https://github.com/HogbenSolutions",
+          "https://www.linkedin.com/in/christopher-hogben-b79932283"
+        ]
+      }
+    ]
   }
   </script>
 </head>
