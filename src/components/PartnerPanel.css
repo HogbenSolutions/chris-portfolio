@@ -1,0 +1,139 @@
+/* A recommended partner (src/data/partners.js), in its own colours (set inline) */
+.partner-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+  margin: 0 auto 4rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--p-accent) 35%, transparent);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--p-glow) 26%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+}
+
+.partner-panel-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.partner-panel h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* Where the partner works */
+.partner-panel-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.35rem 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--p-accent) 70%, var(--text));
+}
+
+.partner-panel-area svg {
+  flex-shrink: 0;
+  color: var(--p-accent);
+}
+
+.partner-panel-intro > p:not(.partner-panel-eyebrow):not(.partner-panel-area) {
+  margin: 0 0 1.75rem;
+  line-height: 1.7;
+  color: #b4bdc8;
+}
+
+.partner-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.partner-panel .btn.partner-panel-primary {
+  background: var(--p-accent);
+  color: var(--p-ink);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--p-accent) 22%, transparent);
+}
+
+.partner-panel .btn.partner-panel-primary:hover {
+  filter: brightness(1.08);
+}
+
+.partner-panel-logo {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+}
+
+.partner-panel-logo img {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+}
+
+.partner-panel-logo:focus-visible,
+.partner-panel-note a:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 4px;
+}
+
+.partner-panel-packages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-panel-packages li {
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.partner-panel-package-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.partner-panel-packages h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.partner-panel-package-head span {
+  font-weight: 800;
+  color: var(--p-accent);
+  white-space: nowrap;
+}
+
+.partner-panel-packages p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.partner-panel-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.partner-panel-note a {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .partner-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

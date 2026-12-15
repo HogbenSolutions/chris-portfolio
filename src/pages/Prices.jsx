@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import PartnerPanel from '../components/PartnerPanel'
+import { activePartners } from '../data/partners.js'
 import './Prices.css'
 
 const tiers = [
@@ -195,6 +197,12 @@ export default function Prices() {
             scope, complexity, and your specific requirements. Get in touch for a free, no-obligation quote.
           </p>
         </div>
+
+        {activePartners
+          .filter((partner) => partner.showOnPrices)
+          .map((partner) => (
+            <PartnerPanel key={partner.id} partner={partner} placement="prices" />
+          ))}
 
         <div className="prices-cta">
           <h2>Not sure which tier fits?</h2>

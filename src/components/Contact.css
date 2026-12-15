@@ -160,6 +160,30 @@
   font-size: 0.95rem;
 }
 
+/* Optional introduction to the recommended video partner */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.form-check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form-check a {
+  color: var(--accent-2);
+}
+
 .form-group.full {
   grid-column: 1 / -1;
 }

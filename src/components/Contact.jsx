@@ -1,4 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { activePartners, partnerLink } from '../data/partners.js'
+
+// Partners offered as an introduction on the form (see src/data/partners.js)
+const introPartners = activePartners.filter((p) => p.introOption)
 import Reveal from './fx/Reveal'
 import RevealWords from './fx/RevealWords'
 import './Contact.css'
@@ -11,6 +15,8 @@ export default function Contact() {
     subject: '',
     message: '',
   })
+  // ids of partners the visitor wants an introduction to
+  const [intros, setIntros] = useState([])
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -27,6 +33,25 @@ export default function Contact() {
     setError(null)
   }
 
+  const toggleIntro = (id) =>
+    setIntros((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+
+  // A partner's "Ask me for an introduction" link comes here as ?intro=<partner id>
+  useEffect(() => {
+    const wanted = (new URLSearchParams(window.location.search).get('intro') || '').split(',')
+    const ids = introPartners.filter((p) => wanted.includes(p.id)).map((p) => p.id)
+    if (ids.length) setIntros(ids)
+
+    // A partner banner on this page asks to tick its box (no reload)
+    const onIntro = (e) => {
+      if (introPartners.some((p) => p.id === e.detail)) {
+        setIntros((prev) => (prev.includes(e.detail) ? prev : [...prev, e.detail]))
+      }
+    }
+    window.addEventListener('partner-intro', onIntro)
+    return () => window.removeEventListener('partner-intro', onIntro)
+  }, [])
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -35,7 +60,15 @@ export default function Contact() {
       const response = await fetch('/.netlify/functions/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          tel: formData.tel,
+          subject: formData.subject,
+          message: formData.message,
+          // Partners they asked to be introduced to (see src/data/partners.js)
+          introductions: introPartners.filter((p) => intros.includes(p.id)).map((p) => p.name),
+        }),
       })
 
       const data = await response.json()
@@ -43,6 +76,7 @@ export default function Contact() {
       if (response.ok) {
         setSubmitted(true)
         setFormData({ name: '', email: '', tel: '', subject: '', message: '' })
+        setIntros([])
         setTimeout(() => setSubmitted(false), 5000)
       } else {
         setError(data.error || 'Form submission failed')
@@ -183,6 +217,24 @@ export default function Contact() {
                 onChange={handleChange}
               ></textarea>
             </div>
+
+            {introPartners.map((partner) => (
+              <label key={partner.id} className="form-check">
+                <input
+                  type="checkbox"
+                  name={`intro-${partner.id}`}
+                  checked={intros.includes(partner.id)}
+                  onChange={() => toggleIntro(partner.id)}
+                />
+                <span>
+                  {partner.introOption}: introduce me to{' '}
+                  <a href={partnerLink(partner, 'contact')} target="_blank" rel="noopener">
+                    {partner.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </span>
+              </label>
+            ))}
 
             <button type="submit" className={`btn accent send-btn is-${sendState}`} disabled={loading}>
               <span className="send-label">

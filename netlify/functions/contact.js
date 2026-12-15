@@ -2,6 +2,10 @@ import sgMail from '@sendgrid/mail'
 
 const sgApiKey = process.env.SENDGRID_API_KEY
 
+// Visitors' text goes into the email's HTML, so make it display as text.
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
 if (sgApiKey) {
   sgMail.setApiKey(sgApiKey)
 }
@@ -21,6 +25,14 @@ export default async (request) => {
     const bodyText = await request.text()
     const body = JSON.parse(bodyText)
     const { name, email, tel, subject, message } = body
+    // Recommended partners the visitor asked to be introduced to, if any
+    // (partners are set in src/data/partners.js)
+    const introductions = (Array.isArray(body.introductions) ? body.introductions : [])
+      .filter((n) => typeof n === 'string')
+      .map((n) => n.replace(/[\r\n]+/g, ' ').trim().slice(0, 80))
+      .filter(Boolean)
+      .slice(0, 10)
+    const introduction = introductions.join(', ')
 
     if (!name || !email || !message) {
       return new Response(
@@ -36,15 +48,16 @@ export default async (request) => {
           to: 'chris@hogben.solutions',
           from: 'chris@hogben.solutions',
           replyTo: email,
-          subject: `New Contact Form Submission: ${subject || 'No subject'}`,
+          subject: `${introduction ? `[Intro: ${introduction}] ` : ''}New Contact Form Submission: ${subject || 'No subject'}`,
           html: `
             <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone:</strong> ${tel || 'Not provided'}</p>
-            <p><strong>Subject:</strong> ${subject || 'Not provided'}</p>
+            ${introduction ? `<p><strong>Introductions:</strong> Asked to be introduced to ${escapeHtml(introduction)}</p>` : ''}
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Phone:</strong> ${tel ? escapeHtml(tel) : 'Not provided'}</p>
+            <p><strong>Subject:</strong> ${subject ? escapeHtml(subject) : 'Not provided'}</p>
             <p><strong>Message:</strong></p>
-            <p>${message.replace(/\n/g, '<br>')}</p>
+            <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
           `,
         })
 
@@ -77,7 +90,7 @@ export default async (request) => {
       )
     }
 
-    console.log('Contact form submission:', { name, email, tel, subject, message })
+    console.log('Contact form submission:', { name, email, tel, subject, message, introduction })
 
     return new Response(
       JSON.stringify({ success: true, message: 'Form submitted successfully' }),
