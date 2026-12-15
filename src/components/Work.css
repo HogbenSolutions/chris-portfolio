@@ -53,6 +53,8 @@
 .case-copy {
   position: relative;
   z-index: 1;
+  /* lets the title size itself to this column (cqi) */
+  container-type: inline-size;
 }
 
 /* Big numeral above the badge, tinted with the product's colour */
@@ -111,6 +113,10 @@
 .case-title {
   margin: 0 0 1rem;
   font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  /* A product name is one long word that can't wrap ("Modelling.Network"),
+     so cap the size to fit the column: about 0.5em per character in this
+     font, with room to spare for wider fonts on Windows and Android. */
+  font-size: min(clamp(2.3rem, 4.2vw, 3.6rem), calc(100cqi / (var(--name-chars, 12) * 0.58)));
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.035em;

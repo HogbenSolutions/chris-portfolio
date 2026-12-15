@@ -37,9 +37,16 @@
   color: var(--text);
 }
 
+.study-intro {
+  /* lets the title size itself to this column (cqi) */
+  container-type: inline-size;
+}
+
 .study-title {
   margin: 0 0 1.25rem;
   font-size: clamp(2.6rem, 5vw, 4.4rem);
+  /* Capped to fit the column, as in Work.css's .case-title */
+  font-size: min(clamp(2.6rem, 5vw, 4.4rem), calc(100cqi / (var(--name-chars, 12) * 0.58)));
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.035em;

@@ -35,7 +35,10 @@ export default function CaseStudy() {
   const next = WORK[(index + 1) % WORK.length]
 
   return (
-    <article className="study" style={{ '--accent': project.accent, '--accent-ink': project.accentInk }}>
+    <article
+      className="study"
+      style={{ '--accent': project.accent, '--accent-ink': project.accentInk, '--name-chars': project.name.length }}
+    >
       {/* ---------- Intro ---------- */}
       <header className="study-hero">
         <div className="container study-hero-grid">
