@@ -188,6 +188,34 @@
   filter: brightness(1.08);
 }
 
+/* Link through to the product's case-study page */
+.case-study-link {
+  margin: 1.4rem 0 0;
+}
+
+.case-study-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.case-study-link svg {
+  transition: translate 0.3s var(--ease-out);
+}
+
+.case-study-link a:hover svg {
+  translate: 4px 0;
+}
+
+.case-study-link a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 /* ---------- Browser frame ---------- */
 .case-visual {
   position: relative;

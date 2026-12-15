@@ -6,61 +6,8 @@ import Magnetic from './fx/Magnetic'
 import useMediaQuery from './fx/useMediaQuery'
 import { useReducedMotion } from './fx/hooks'
 import { clamp, scrollProgress, useScrollScrub } from './fx/scroll'
+import { WORK } from '../data/work.js'
 import './Work.css'
-
-// Real products, described from their live sites and their source code.
-const WORK = [
-  {
-    id: 'bookanything',
-    name: 'Book Anything',
-    domain: 'bookanything.dev',
-    url: 'https://bookanything.dev',
-    status: 'Live',
-    kicker: 'Website builder & booking platform',
-    pitch:
-      'Lets small, independent UK businesses build a website and take bookings and payments, without paying commission.',
-    features: [
-      "Payments go straight into each business's own Stripe account",
-      'Two-way Google Calendar sync for every member of the team',
-      '19 ready-made templates, from salons to tradespeople',
-      'Gift vouchers, memberships, deposits, a shop and discount codes',
-      'Demo businesses anyone can log in to and try',
-    ],
-    stack: ['Next.js', 'MongoDB', 'Stripe', 'Google Calendar API', 'Claude API', 'Vercel'],
-    secondary: { label: 'Try the live demo', href: 'https://bookanything.dev/#demos' },
-    accent: '#34d399',
-    accentInk: '#04140d',
-    shots: {
-      desktop: '/images/work/bookanything-desktop.webp',
-      mobile: '/images/work/bookanything-mobile.webp',
-    },
-  },
-  {
-    id: 'modelling',
-    name: 'Modelling.Network',
-    domain: 'modelling.network',
-    url: 'https://modelling.network',
-    status: 'Beta',
-    kicker: 'Networking platform for UK creatives',
-    pitch:
-      "Helps models, photographers and other creatives find each other by where they'll shoot, with rates shown upfront.",
-    features: [
-      'Search by shoot location, using coverage areas drawn on a map',
-      'Travel costs worked out from real road miles',
-      "Two-way Google Calendar sync, so busy time can't be booked",
-      'One log-in, with a separate profile for each role',
-      'Direct messaging, plus group shoots and tours people can book',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Express', 'MongoDB', 'Mapbox', 'Google Calendar API'],
-    secondary: { label: 'Browse profiles', href: 'https://modelling.network/profiles' },
-    accent: '#f4f4f5',
-    accentInk: '#0a0a0a',
-    shots: {
-      desktop: '/images/work/modelling-desktop.webp',
-      mobile: '/images/work/modelling-mobile.webp',
-    },
-  },
-]
 
 // Large screens pin each case while its site scrolls inside the browser frame.
 const PIN_QUERY = '(min-width: 1025px) and (min-height: 720px)'
@@ -138,9 +85,7 @@ function WorkCase({ project, index }) {
               <span>{project.kicker}</span>
             </Reveal>
 
-            <h3 id={titleId} className="case-title">
-              <RevealWords text={project.name} inView />
-            </h3>
+            <RevealWords as="h3" id={titleId} className="case-title" text={project.name} inView />
 
             <Reveal as="p" className="case-pitch" delay={0.1}>
               {project.pitch}
@@ -176,6 +121,15 @@ function WorkCase({ project, index }) {
                   </a>
                 </Magnetic>
               )}
+            </Reveal>
+
+            <Reveal as="p" className="case-study-link" delay={0.5}>
+              <a href={`/work/${project.slug}`}>
+                Read the case study
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
             </Reveal>
           </div>
 

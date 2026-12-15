@@ -6,7 +6,9 @@ import { entranceClass, useEntrance } from './hooks'
  * load or (with `inView`) when it scrolls into view. The animation itself
  * is CSS; see .rw in fx.css.
  *
- * Screen readers get the plain sentence; the animated words are aria-hidden.
+ * Screen readers get the whole line from aria-label, so use it as a heading
+ * (or another element that can carry a label); the animated words are
+ * aria-hidden. Search engines read the words themselves, once.
  * `segments` lets part of the line carry its own class, e.g.
  *   [{ text: 'Web apps' }, { text: 'that scale', className: 'gradient' }]
  */
@@ -18,6 +20,7 @@ export default function RevealWords({
   delay = 0,
   stagger = 0.06,
   inView = false,
+  ...rest
 }) {
   const ref = useRef(null)
   const entrance = useEntrance(ref, { margin: '-10%' })
@@ -38,8 +41,9 @@ export default function RevealWords({
       ref={ref}
       className={`rw${state} ${className}`.trim()}
       style={{ '--rw-delay': `${delay}s`, '--rw-stagger': `${stagger}s` }}
+      aria-label={fullText}
+      {...rest}
     >
-      <span className="sr-only">{fullText}</span>
       <span aria-hidden="true">
         {words.map(({ w, className: wordClass }, i) => (
           <span key={i}>

@@ -1,0 +1,350 @@
+/* Case-study pages (/work/<slug>). Reuses the Work section's badge, chips,
+   browser frame and phone from Work.css; --accent is the product's colour. */
+
+.study {
+  position: relative;
+  z-index: 1;
+  padding: 120px 0 5rem;
+}
+
+/* ---------- Intro ---------- */
+.study-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.study-crumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.study-crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.study-crumbs a:hover {
+  color: var(--text);
+}
+
+.study-crumbs [aria-current] {
+  color: var(--text);
+}
+
+.study-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.study-lead {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #b4bdc8;
+}
+
+.study .btn.case-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.study .btn.case-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* The homepage screenshot, scrollable by hand */
+.study-viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.35) transparent;
+}
+
+.study-viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Key facts under the intro */
+.study-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem 2rem;
+  margin: clamp(4rem, 8vw, 6rem) 0 0;
+  padding: 1.75rem 0;
+  border-block: 1px solid var(--border);
+}
+
+.study-fact dt {
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.study-fact dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ---------- Write-up: heading on the left, text on the right ---------- */
+.study-body {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.study-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.study-heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.study-heading::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.study-section-body > p {
+  max-width: 44rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #b4bdc8;
+}
+
+.study-section-body > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Features: a simple list with titles */
+.study-list {
+  display: grid;
+  gap: 0;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-list li {
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.study-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.study-list h3,
+.study-cards h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.study-list p,
+.study-cards p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* The hard parts: cards */
+.study-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-cards li {
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.study-cards h3::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 0.6rem 0.12em 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* How it's built */
+.study-stack {
+  margin: 0;
+}
+
+.study-stack-row {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.study-stack-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.study-stack-row dt {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.study-stack-row dd {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Call to action and next case ---------- */
+.study-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.study-cta h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  color: var(--text);
+}
+
+.study-cta p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.study-next {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.study-next-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.study-next-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.study-next-name svg {
+  width: 28px;
+  height: 28px;
+  transition: translate 0.35s var(--ease-spring);
+}
+
+.study-next:hover .study-next-name svg {
+  translate: 6px 0;
+}
+
+.study-next:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1024px) {
+  .study-hero-grid,
+  .study-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-visual {
+    margin: 1rem 0 2.5rem;
+  }
+
+  .study .phone {
+    left: auto;
+    right: 3%;
+    bottom: -12%;
+    width: 30%;
+  }
+}
+
+@media (max-width: 768px) {
+  .study {
+    padding-top: 100px;
+  }
+
+  .study-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-stack-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study .phone {
+    width: 34%;
+  }
+}

@@ -4,6 +4,8 @@
 // right title, description and canonical address without running scripts.
 // Plain data only: this file is also loaded by Node.
 
+import { WORK } from './data/work.js'
+
 export const SITE_URL = 'https://www.hogben.solutions'
 
 export const PAGES = {
@@ -23,6 +25,10 @@ export const PAGES = {
     description:
       'Website hosting for £20 a month or £220 a year, with SSL, automatic backups, a contact form and priority email support.',
   },
+  // One case-study page per product in the Work section
+  ...Object.fromEntries(
+    WORK.map((w) => [`/work/${w.slug}`, { title: `${w.name} case study | Christopher Hogben`, description: w.story.seoDescription }])
+  ),
 }
 
 export const NOT_FOUND = {
