@@ -11,6 +11,8 @@ import Footer from './components/Footer'
 import Hosting from './pages/Hosting'
 import Prices from './pages/Prices'
 import Preview from './pages/Preview'
+import NotFound from './pages/NotFound'
+import { PageMeta } from './usePageMeta'
 import Cursor from './components/fx/Cursor'
 import Magnetic from './components/fx/Magnetic'
 import Marquee from './components/fx/Marquee'
@@ -95,10 +97,11 @@ function AppContent() {
       <ScrollProgress />
       <Cursor />
       <Routes>
-        <Route path="/" element={<MainLayout />} />
-        <Route path="/hosting" element={<><Header /><Hosting /><Footer /></>} />
-        <Route path="/prices" element={<><Header /><Prices /><Footer /></>} />
+        <Route path="/" element={<><PageMeta path="/" /><MainLayout /></>} />
+        <Route path="/hosting" element={<><PageMeta path="/hosting" /><Header /><Hosting /><Footer /></>} />
+        <Route path="/prices" element={<><PageMeta path="/prices" /><Header /><Prices /><Footer /></>} />
         <Route path="/preview/:clientName" element={<Preview />} />
+        <Route path="*" element={<><PageMeta path={null} /><Header /><NotFound /><Footer /></>} />
       </Routes>
     </div>
   )

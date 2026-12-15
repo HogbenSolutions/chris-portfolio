@@ -34,7 +34,11 @@
   to = "/:splat.css"
   status = 200
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all to index.html: /prices and /hosting are real files (written at
+# build time), and any other address gets 404.html with a 404 status.
+
+# Client previews are private links; keep them out of search results.
+[[headers]]
+  for = "/preview/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

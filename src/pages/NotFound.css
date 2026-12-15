@@ -1,0 +1,29 @@
+.not-found {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem var(--gap) 4rem !important;
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.not-found h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.not-found .sub {
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
