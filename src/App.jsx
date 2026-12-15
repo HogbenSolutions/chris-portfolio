@@ -21,7 +21,7 @@ import './components/fx/fx.css'
 import './App.css'
 
 const TECH_ROW_1 = ['React', 'Node.js', 'MongoDB', 'Express', 'JavaScript', 'REST APIs', 'Stripe', 'JWT Auth']
-const TECH_ROW_2 = ['Socket.io', 'WebSockets', 'Redux', 'Mongoose', 'Tailwind', 'Netlify', 'Git', 'Chart.js']
+const TECH_ROW_2 = ['Next.js', 'TypeScript', 'Mongoose', 'Tailwind', 'Mapbox', 'Claude API', 'Netlify', 'Git']
 
 function scrollToContactForm(e) {
   e.preventDefault()

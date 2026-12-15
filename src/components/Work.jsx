@@ -8,7 +8,7 @@ import { useReducedMotion } from './fx/hooks'
 import { clamp, scrollProgress, useScrollScrub } from './fx/scroll'
 import './Work.css'
 
-// Real products, described only with what can be seen on the live sites.
+// Real products, described from their live sites and their source code.
 const WORK = [
   {
     id: 'bookanything',
@@ -26,7 +26,7 @@ const WORK = [
       'Gift vouchers, memberships, deposits, a shop and discount codes',
       'Demo businesses anyone can log in to and try',
     ],
-    stack: ['Next.js', 'Stripe', 'Google Calendar API', 'Vercel'],
+    stack: ['Next.js', 'MongoDB', 'Stripe', 'Google Calendar API', 'Claude API', 'Vercel'],
     secondary: { label: 'Try the live demo', href: 'https://bookanything.dev/#demos' },
     accent: '#34d399',
     accentInk: '#04140d',
@@ -51,7 +51,7 @@ const WORK = [
       'One log-in, with a separate profile for each role',
       'Direct messaging, plus group shoots and tours people can book',
     ],
-    stack: ['Next.js', 'Mapbox', 'Google Calendar API', 'Cloudflare'],
+    stack: ['Next.js', 'TypeScript', 'Express', 'MongoDB', 'Mapbox', 'Google Calendar API'],
     secondary: { label: 'Browse profiles', href: 'https://modelling.network/profiles' },
     accent: '#f4f4f5',
     accentInk: '#0a0a0a',
