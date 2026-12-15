@@ -1,6 +1,10 @@
 import Magnetic from './fx/Magnetic'
 import { useReducedMotion } from './fx/hooks'
+import { activePartners, partnerLink } from '../data/partners.js'
 import './Footer.css'
+
+// Recommended businesses (see src/data/partners.js)
+const footerPartners = activePartners.filter((p) => p.showInFooter)
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -52,6 +56,23 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+          {footerPartners.length > 0 && (
+            <div className="footer-section">
+              <h4>Partners</h4>
+              <ul>
+                {footerPartners.map((partner) => (
+                  <li key={partner.id}>
+                    <a href={partnerLink(partner, 'footer')} target="_blank" rel="noopener">
+                      {partner.name}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {partner.category && <span className="footer-partner-type">{partner.category}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
 

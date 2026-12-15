@@ -29,7 +29,23 @@
   color: var(--text);
 }
 
-.partner-panel-intro > p:not(.partner-panel-eyebrow) {
+/* Where the partner works */
+.partner-panel-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.35rem 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--p-accent) 70%, var(--text));
+}
+
+.partner-panel-area svg {
+  flex-shrink: 0;
+  color: var(--p-accent);
+}
+
+.partner-panel-intro > p:not(.partner-panel-eyebrow):not(.partner-panel-area) {
   margin: 0 0 1.75rem;
   line-height: 1.7;
   color: #b4bdc8;

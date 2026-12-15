@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import Statement from './components/Statement'
 import Work from './components/Work'
 import Projects from './components/Projects'
+import PartnerBanners from './components/PartnerBanner'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -63,6 +64,7 @@ function MainLayout() {
         <Statement />
         <Work />
         <Projects />
+        <PartnerBanners />
         <Skills />
         <Contact />
       </main>

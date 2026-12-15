@@ -3,9 +3,10 @@
 //   ADD a partner:    copy an entry in PARTNERS, fill it in, and put its logo
 //                     in public/images/partners/.
 //   EDIT a partner:   change its entry: wording, packages, colours, where it shows.
-//   REMOVE a partner: set `active: false` (or delete the entry). Its Prices
-//                     panel, contact form option and ?intro= link all go on
-//                     the next deploy. Nothing else needs changing.
+//   REMOVE a partner: set `active: false` (or delete the entry). Its home
+//                     page banner, Prices panel, footer link, contact form
+//                     option and ?intro= link all go on the next deploy.
+//                     Nothing else needs changing.
 //
 // No fees are involved. Links carry UTM tags so partners can see visits from
 // this site in their analytics, and when a visitor asks for an introduction
@@ -18,6 +19,10 @@ export const PARTNERS = [
     id: 'vavavoom',
     active: true,
     name: 'VaVaVoom Videos',
+    // What they do, in a few words (shown under their name in the footer)
+    category: 'Video production in Kent',
+    // Where they work (shown with a map pin on the banner and Prices panel)
+    area: 'Based in Canterbury, for businesses in Kent',
     url: 'https://vavavoomvideos.com/',
     logo: {
       src: '/images/partners/vavavoom-videos.png',
@@ -27,6 +32,19 @@ export const PARTNERS = [
     },
     // Panel colours: buttons and prices, the soft glow, and text on the button
     colors: { accent: '#c9a43c', glow: '#7b55b8', ink: '#1a1306' },
+
+    // Footer: listed under "Partners" on every page
+    showInFooter: true,
+
+    // Home page banner (leave out to have no banner). `recording` adds the
+    // camera viewfinder touches (REC light and running timecode): for video.
+    home: {
+      heading: 'Need video content?',
+      text: 'VaVaVoom Videos films and photographs businesses across Kent: videos for your website, client testimonials, social media content and headshots, all made by Alex Durham and her team.',
+      services: ['Website videos', 'Testimonials', 'Social media content', 'Headshots', 'School films'],
+      priceFrom: '£225',
+      recording: true,
+    },
 
     // Prices page panel (set showOnPrices: false to leave it off that page)
     showOnPrices: true,
@@ -54,7 +72,7 @@ export const PARTNERS = [
     packagesNote: '2027 prices.',
 
     // Contact form option (leave out to have no option for this partner)
-    introOption: "I'd like video for my website too",
+    introOption: "I'm in Kent and I'd like video for my website too",
   },
 ]
 

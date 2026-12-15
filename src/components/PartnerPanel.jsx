@@ -8,6 +8,13 @@ const ExternalIcon = () => (
   </svg>
 )
 
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+)
+
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
 /** A recommended partner (see src/data/partners.js), in its own colours. */
@@ -25,6 +32,12 @@ export default function PartnerPanel({ partner, placement }) {
       <div className="partner-panel-intro">
         {partner.eyebrow && <p className="partner-panel-eyebrow">{partner.eyebrow}</p>}
         <h2 id={headingId}>{partner.heading}</h2>
+        {partner.area && (
+          <p className="partner-panel-area">
+            <PinIcon />
+            {partner.area}
+          </p>
+        )}
         <p>{partner.description}</p>
         <div className="partner-panel-links">
           <a className="btn partner-panel-primary" href={link} target="_blank" rel="noopener">

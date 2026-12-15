@@ -1,0 +1,284 @@
+/* Home page banner for a recommended partner (src/data/partners.js).
+   Colours and the logo come from the partner entry, set inline as
+   --p-accent, --p-glow, --p-ink and --p-logo. */
+
+.partner-banners {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0 4rem;
+}
+
+.partner-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--p-accent) 30%, transparent);
+  background:
+    radial-gradient(80% 120% at 0% 50%, color-mix(in srgb, var(--p-glow) 28%, transparent), transparent 65%),
+    radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--p-accent) 9%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+}
+
+.partner-banner + .partner-banner {
+  margin-top: 2rem;
+}
+
+/* ---------- The viewfinder ---------- */
+.pb-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 0 14%;
+  border-radius: 16px;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(70% 90% at 50% 45%, color-mix(in srgb, var(--p-glow) 40%, #0b0716), #07050d 78%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.pb-screen:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 4px;
+}
+
+/* Faint rule-of-thirds guides */
+.pb-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 33.333% / 100% 33.333%,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 33.333% 0 / 33.333% 100%;
+}
+
+/* Corner brackets: close in as the banner appears, then "hunt" for focus */
+.pb-frame {
+  position: absolute;
+  inset: 9% 6%;
+  pointer-events: none;
+  opacity: 0;
+  scale: 1.18;
+  transition:
+    opacity 0.6s ease 0.15s,
+    scale 1.1s var(--ease-out) 0.15s;
+}
+
+.partner-banner.is-visible .pb-frame {
+  opacity: 1;
+  scale: 1;
+  animation: pb-focus 6s ease-in-out 1.6s infinite;
+}
+
+@keyframes pb-focus {
+  0%, 78%, 100% { scale: 1; }
+  84% { scale: 0.96; }
+  90% { scale: 1.015; }
+}
+
+.pb-corner {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border: 2px solid var(--p-accent);
+}
+
+.pb-corner-tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.pb-corner-tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+.pb-corner-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+.pb-corner-br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+
+/* REC light and timecode */
+.pb-rec,
+.pb-time {
+  position: absolute;
+  font-family: ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+  font-size: clamp(0.62rem, 1.1vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+/* Just inside the frame's corners (the frame is inset 9% 6%) */
+.pb-rec {
+  top: calc(9% + 12px);
+  left: calc(6% + 14px);
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.pb-rec-dot {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 10px #ff3b30;
+  animation: pb-blink 1.2s steps(1, end) infinite;
+}
+
+@keyframes pb-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+.pb-time {
+  right: calc(6% + 14px);
+  bottom: calc(9% + 12px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* The logo comes into focus, then a light passes over it now and then */
+.pb-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  filter: blur(10px);
+  opacity: 0;
+  scale: 1.06;
+  transition:
+    filter 1.3s var(--ease-out) 0.3s,
+    opacity 0.8s ease 0.3s,
+    scale 1.3s var(--ease-out) 0.3s;
+}
+
+.partner-banner.is-visible .pb-logo {
+  filter: blur(0);
+  opacity: 1;
+  scale: 1;
+}
+
+.partner-banner.is-quick .pb-logo,
+.partner-banner.is-quick .pb-frame {
+  transition-duration: 0.3s;
+  transition-delay: 0s;
+}
+
+.pb-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Shine, masked to the logo's own shape */
+.pb-logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 244, 214, 0.95) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat;
+  -webkit-mask: var(--p-logo) center / 100% 100% no-repeat;
+  mask: var(--p-logo) center / 100% 100% no-repeat;
+}
+
+.partner-banner.is-visible .pb-logo::after {
+  animation: pb-shine 6s ease-in-out 1.8s infinite;
+}
+
+@keyframes pb-shine {
+  0% { background-position: 150% 0; }
+  28%, 100% { background-position: -50% 0; }
+}
+
+/* ---------- Copy ---------- */
+.pb-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.pb-copy h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+/* Where the partner works */
+.pb-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.35rem 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--p-accent) 70%, var(--text));
+}
+
+.pb-area svg {
+  flex-shrink: 0;
+  color: var(--p-accent);
+}
+
+.pb-text {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  line-height: 1.7;
+  color: #b4bdc8;
+}
+
+.pb-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-services li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--p-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--p-accent) 8%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--p-accent) 65%, var(--text));
+}
+
+.pb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1rem;
+}
+
+.partner-banner .btn.pb-primary {
+  background: var(--p-accent);
+  color: var(--p-ink);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--p-accent) 22%, transparent);
+}
+
+.partner-banner .btn.pb-primary:hover {
+  filter: brightness(1.08);
+}
+
+.pb-price {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .partner-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

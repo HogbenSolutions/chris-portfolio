@@ -41,6 +41,15 @@ export default function Contact() {
     const wanted = (new URLSearchParams(window.location.search).get('intro') || '').split(',')
     const ids = introPartners.filter((p) => wanted.includes(p.id)).map((p) => p.id)
     if (ids.length) setIntros(ids)
+
+    // A partner banner on this page asks to tick its box (no reload)
+    const onIntro = (e) => {
+      if (introPartners.some((p) => p.id === e.detail)) {
+        setIntros((prev) => (prev.includes(e.detail) ? prev : [...prev, e.detail]))
+      }
+    }
+    window.addEventListener('partner-intro', onIntro)
+    return () => window.removeEventListener('partner-intro', onIntro)
   }, [])
 
   const handleSubmit = async (e) => {
