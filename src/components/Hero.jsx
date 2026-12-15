@@ -53,7 +53,7 @@ export default function Hero() {
 
   useEffect(() => {
     const img = new Image()
-    img.src = '/images/home-bg.png'
+    img.src = '/images/home-bg.webp'
     img.onload = () => setImageLoaded(true)
   }, [])
 

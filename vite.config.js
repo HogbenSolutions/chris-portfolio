@@ -14,6 +14,8 @@ function pageHtml(html, meta, url) {
   }
   const content = (selector) => new RegExp(`(<meta\\s+${selector}\\s+content=")[^"]*(")`)
 
+  // The home page's hero image is only preloaded on the home page.
+  html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '')
   swap(/<title>[^<]*<\/title>/, `<title>${attr(meta.title)}</title>`)
   swap(content('name="description"'), `$1${attr(meta.description)}$2`)
   swap(content('property="og:title"'), `$1${attr(meta.title)}$2`)
