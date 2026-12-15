@@ -36,8 +36,9 @@ function pageHtml(html, meta, url) {
 }
 
 /**
- * After the build, write prices.html, hosting.html and 404.html next to
- * index.html, each with its own search details (see src/seo-pages.js).
+ * After the build, write an HTML file for each page in src/seo-pages.js
+ * (prices.html, hosting.html, work/<slug>.html) plus 404.html, each with
+ * its own search details.
  * Netlify serves /prices from prices.html, and 404.html (with a 404 status)
  * for any address that doesn't exist.
  */
@@ -54,7 +55,10 @@ function seoPages() {
       }
       for (const [route, meta] of Object.entries(PAGES)) {
         if (route === '/') continue
-        fs.writeFileSync(path.join(dist, `${route.slice(1)}.html`), pageHtml(index, meta, SITE_URL + route))
+        // /work/book-anything -> dist/work/book-anything.html
+        const file = path.join(dist, `${route.slice(1)}.html`)
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.writeFileSync(file, pageHtml(index, meta, SITE_URL + route))
       }
       fs.writeFileSync(path.join(dist, '404.html'), pageHtml(index, NOT_FOUND))
     },
