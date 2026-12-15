@@ -48,7 +48,11 @@ const skills = [
 // Line icons for the highlight cards; each path draws itself in turn.
 const ICONS = {
   layers: ['M12 2 2 7l10 5 10-5-10-5Z', 'm2 12 10 5 10-5', 'm2 17 10 5 10-5'],
-  pulse: ['M22 12h-4l-3 9L9 3l-3 9H2'],
+  calendar: [
+    'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    'M3 10h18',
+    'M8 2v4M16 2v4',
+  ],
   shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z', 'm9 12 2 2 4-4'],
 }
 
@@ -59,9 +63,9 @@ const highlights = [
     body: 'From conceptualizing architecture to deploying production applications, I handle every layer of the MERN stack. I write clean, maintainable code with best practices for scalability and performance.',
   },
   {
-    icon: 'pulse',
-    title: 'Real-Time Applications',
-    body: 'Building applications with WebSockets, real-time data synchronization, and live collaboration features. Experience with Socket.io and event-driven architecture.',
+    icon: 'calendar',
+    title: 'Payments, Calendars & Maps',
+    body: 'Stripe payments that go straight to each business, two-way Google Calendar sync, and location search on Mapbox maps, all running in live products.',
   },
   {
     icon: 'shield',

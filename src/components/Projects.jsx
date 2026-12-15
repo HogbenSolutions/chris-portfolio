@@ -12,14 +12,14 @@ const projects = [
     title: 'E-Commerce Platform',
     description: 'Full-featured e-commerce application with product catalog, shopping cart, secure checkout, and admin dashboard for inventory management.',
     tech: ['React', 'Node.js', 'MongoDB', 'Stripe', 'JWT Auth'],
-    features: ['User Authentication', 'Product Search', 'Real-time Cart', 'Order History', 'Admin Panel'],
+    features: ['User Authentication', 'Product Search', 'Saved Cart', 'Order History', 'Admin Panel'],
   },
   {
     id: 2,
     title: 'Analytics Dashboard',
-    description: 'Real-time analytics platform with interactive charts, data visualization, and role-based access control for team collaboration.',
-    tech: ['React', 'Express', 'MongoDB', 'Chart.js', 'WebSockets'],
-    features: ['Live Data', 'Custom Reports', 'User Roles', 'Data Export', 'Notifications'],
+    description: 'Analytics platform with interactive charts, custom reports, and role-based access control for team collaboration.',
+    tech: ['React', 'Express', 'MongoDB', 'Mongoose', 'REST API'],
+    features: ['Interactive Charts', 'Custom Reports', 'User Roles', 'Data Export', 'Email Alerts'],
   },
   {
     id: 3,
@@ -31,9 +31,9 @@ const projects = [
   {
     id: 4,
     title: 'Task Management App',
-    description: 'Collaborative task management system with real-time updates, team workspaces, and project tracking capabilities.',
-    tech: ['React', 'Express', 'MongoDB', 'Socket.io', 'Redux'],
-    features: ['Team Collaboration', 'Real-time Updates', 'Custom Workflows', 'File Attachments', 'Comments'],
+    description: 'Collaborative task management system with team workspaces, drag-and-drop boards, and project tracking.',
+    tech: ['React', 'Express', 'MongoDB', 'Mongoose', 'JWT Auth'],
+    features: ['Team Collaboration', 'Drag-and-drop Boards', 'Custom Workflows', 'File Attachments', 'Comments'],
   },
   {
     id: 5,
@@ -45,9 +45,9 @@ const projects = [
   {
     id: 6,
     title: 'Social Network Platform',
-    description: 'Social platform with user profiles, real-time messaging, activity feeds, and community engagement tools.',
-    tech: ['React', 'Express', 'MongoDB', 'Socket.io', 'Google Cloud Storage'],
-    features: ['User Profiles', 'Real-time Chat', 'Activity Feed', 'File Uploads', 'Friend System'],
+    description: 'Social platform with user profiles, direct messaging, activity feeds, and community engagement tools.',
+    tech: ['React', 'Express', 'MongoDB', 'Mapbox', 'Google Cloud Storage'],
+    features: ['User Profiles', 'Direct Messaging', 'Activity Feed', 'File Uploads', 'Friend System'],
   },
 ]
 
@@ -138,7 +138,7 @@ export default function Projects() {
         <div className="section-head">
           <RevealWords as="h2" text="What I Can Build For You" inView />
           <Reveal as="p" className="sub" delay={0.15}>
-            The kinds of full-stack applications I build, from online shops to real-time dashboards
+            The kinds of full-stack applications I build, from online shops to data dashboards
           </Reveal>
         </div>
 
