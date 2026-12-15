@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import Reveal from './fx/Reveal'
 import RevealWords from './fx/RevealWords'
 import SpotlightCard from './fx/SpotlightCard'
-import { useInView, useReducedMotion } from './fx/hooks'
+import { useEntrance, useReducedMotion } from './fx/hooks'
 import { tween } from './fx/spring'
 import './Skills.css'
 
@@ -45,16 +45,26 @@ const skills = [
   },
 ]
 
+// Line icons for the highlight cards; each path draws itself in turn.
+const ICONS = {
+  layers: ['M12 2 2 7l10 5 10-5-10-5Z', 'm2 12 10 5 10-5', 'm2 17 10 5 10-5'],
+  pulse: ['M22 12h-4l-3 9L9 3l-3 9H2'],
+  shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z', 'm9 12 2 2 4-4'],
+}
+
 const highlights = [
   {
+    icon: 'layers',
     title: 'Full-Stack Development',
     body: 'From conceptualizing architecture to deploying production applications, I handle every layer of the MERN stack. I write clean, maintainable code with best practices for scalability and performance.',
   },
   {
+    icon: 'pulse',
     title: 'Real-Time Applications',
     body: 'Building applications with WebSockets, real-time data synchronization, and live collaboration features. Experience with Socket.io and event-driven architecture.',
   },
   {
+    icon: 'shield',
     title: 'Secure & Scalable',
     body: 'Implementing JWT authentication, role-based access control, secure API design, and database optimization. Building systems designed to grow with your business.',
   },
@@ -65,11 +75,11 @@ function SkillBar({ name, level, delay }) {
   const ref = useRef(null)
   const fillRef = useRef(null)
   const labelRef = useRef(null)
-  const isInView = useInView(ref, { margin: '-20%' })
+  const { visible, quick } = useEntrance(ref, { margin: '-20%' })
   const reduce = useReducedMotion()
 
   useEffect(() => {
-    if (!isInView) return undefined
+    if (!visible) return undefined
     const render = (v) => {
       if (fillRef.current) fillRef.current.style.transform = `scaleX(${(v / 100).toFixed(4)})`
       if (labelRef.current) labelRef.current.textContent = `${Math.round(v)}%`
@@ -78,8 +88,8 @@ function SkillBar({ name, level, delay }) {
       render(level)
       return undefined
     }
-    return tween({ to: level, duration: 1.4, delay, onUpdate: render })
-  }, [isInView, reduce, level, delay])
+    return tween({ to: level, duration: quick ? 0.5 : 1, delay: quick ? 0 : delay, onUpdate: render })
+  }, [visible, quick, reduce, level, delay])
 
   return (
     <div ref={ref} className="skill-item">
@@ -125,7 +135,7 @@ export default function Skills() {
               <h3 className="group-title">{group.category}</h3>
               <div className="skill-items">
                 {group.items.map((skill, si) => (
-                  <SkillBar key={skill.name} name={skill.name} level={skill.level} delay={0.15 + si * 0.1} />
+                  <SkillBar key={skill.name} name={skill.name} level={skill.level} delay={0.1 + si * 0.08} />
                 ))}
               </div>
             </SpotlightCard>
@@ -135,6 +145,13 @@ export default function Skills() {
         <div className="skills-highlight">
           {highlights.map((h, i) => (
             <SpotlightCard key={h.title} className="highlight-card" reveal revealDelay={i * 0.08}>
+              <span className="highlight-icon">
+                <svg className="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {ICONS[h.icon].map((d, k) => (
+                    <path key={d} d={d} pathLength="1" style={{ '--k': k }} />
+                  ))}
+                </svg>
+              </span>
               <h3>{h.title}</h3>
               <p>{h.body}</p>
             </SpotlightCard>

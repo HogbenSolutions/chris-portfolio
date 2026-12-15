@@ -70,6 +70,16 @@
   stroke-linejoin: round;
 }
 
+/* Icons draw themselves as each benefit appears */
+.benefits li.is-visible .draw path {
+  animation: fx-draw 1s var(--ease-out) calc(var(--reveal-delay, 0s) + 0.25s + var(--k, 0) * 0.15s) both;
+}
+
+.benefits li.is-quick .draw path {
+  animation-duration: 0.3s;
+  animation-delay: 0s;
+}
+
 .benefits strong {
   display: block;
   color: var(--text);
@@ -116,6 +126,7 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+
 
 .form-group input,
 .form-group textarea {
@@ -193,6 +204,98 @@
 .contact-form .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* ---------- Send button ---------- */
+.send-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.send-label,
+.send-tick {
+  position: relative;
+  z-index: 1;
+}
+
+/* Green wash once the message has gone */
+.send-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #22b573, var(--accent-4));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Progress along the bottom edge while sending */
+.send-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  opacity: 0;
+  transition: transform 0.3s var(--ease-out), opacity 0.4s ease 0.3s;
+}
+
+.contact-form .send-btn.is-sending:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.send-btn.is-sending .send-progress {
+  opacity: 1;
+  transition: none;
+  /* Creeps towards the end; the request finishing completes it */
+  animation: send-progress 4s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+
+@keyframes send-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.92); }
+}
+
+.contact-form .send-btn.is-sent {
+  color: #04140d;
+  animation: send-pop 0.5s var(--ease-spring);
+}
+
+.send-btn.is-sent::before {
+  opacity: 1;
+}
+
+.send-btn.is-sent .send-progress {
+  transform: scaleX(1);
+}
+
+.send-tick path {
+  animation: fx-draw 0.5s var(--ease-out) 0.15s both;
+}
+
+@keyframes send-pop {
+  0% { scale: 0.96; }
+  60% { scale: 1.02; }
+  100% { scale: 1; }
+}
+
+.send-btn.is-error {
+  animation: send-shake 0.45s ease;
+}
+
+@keyframes send-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -8px 0; }
+  40% { translate: 7px 0; }
+  60% { translate: -5px 0; }
+  80% { translate: 3px 0; }
 }
 
 @media (max-width: 1024px) {

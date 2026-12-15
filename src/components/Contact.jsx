@@ -15,6 +15,12 @@ export default function Contact() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
 
+  // Drives the button: a progress bar while sending, a tick once sent, a shake on error.
+  let sendState = 'idle'
+  if (loading) sendState = 'sending'
+  else if (submitted) sendState = 'sent'
+  else if (error) sendState = 'error'
+
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
@@ -76,8 +82,8 @@ export default function Contact() {
             <ul className="benefits">
               <Reveal as="li" delay={0.2}>
                 <span className="icon" aria-label="Lightning bolt icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  <svg className="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" pathLength="1" />
                   </svg>
                 </span>
                 <div>
@@ -87,8 +93,8 @@ export default function Contact() {
               </Reveal>
               <Reveal as="li" delay={0.3}>
                 <span className="icon">
-                  <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M12 1L3 5v7c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                  <svg className="draw" viewBox="0 0 24 26" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M12 1L3 5v7c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" pathLength="1" />
                   </svg>
                 </span>
                 <div>
@@ -98,9 +104,9 @@ export default function Contact() {
               </Reveal>
               <Reveal as="li" delay={0.4}>
                 <span className="icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  <svg className="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z" pathLength="1" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" pathLength="1" style={{ '--k': 1 }} />
                   </svg>
                 </span>
                 <div>
@@ -110,10 +116,10 @@ export default function Contact() {
               </Reveal>
               <Reveal as="li" delay={0.5}>
                 <span className="icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polyline points="21 8 21 21 3 21 3 8" />
-                    <line x1="1" y1="3" x2="23" y2="3" />
-                    <path d="M10 12v4M14 12v4M6 12v4M18 12v4" />
+                  <svg className="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M21 8v13H3V8" pathLength="1" />
+                    <path d="M1 3h22" pathLength="1" style={{ '--k': 1 }} />
+                    <path d="M10 12v4M14 12v4M6 12v4M18 12v4" pathLength="1" style={{ '--k': 2 }} />
                   </svg>
                 </span>
                 <div>
@@ -178,8 +184,16 @@ export default function Contact() {
               ></textarea>
             </div>
 
-            <button type="submit" className="btn accent" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Message'}
+            <button type="submit" className={`btn accent send-btn is-${sendState}`} disabled={loading}>
+              <span className="send-label">
+                {loading ? 'Sending...' : submitted ? 'Message sent' : 'Send Message'}
+              </span>
+              {submitted && (
+                <svg className="send-tick draw" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12.5 9.5 17 19 7.5" pathLength="1" />
+                </svg>
+              )}
+              <span className="send-progress" aria-hidden="true" />
             </button>
 
             {error && (

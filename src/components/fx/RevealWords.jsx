@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useInView } from './hooks'
+import { entranceClass, useEntrance } from './hooks'
 
 /**
  * Headline whose words rise out of a mask one after another, either on
@@ -20,8 +20,9 @@ export default function RevealWords({
   inView = false,
 }) {
   const ref = useRef(null)
-  const seen = useInView(ref, { margin: '-10%' })
-  const visible = !inView || seen
+  const entrance = useEntrance(ref, { margin: '-10%' })
+  // Without `inView` it plays straight away, on load.
+  const state = inView ? entranceClass(entrance) : ' is-visible'
 
   const parts = segments ?? [{ text }]
   const fullText = parts.map((p) => p.text).join(' ')
@@ -35,7 +36,7 @@ export default function RevealWords({
   return (
     <Tag
       ref={ref}
-      className={`rw${visible ? ' is-visible' : ''} ${className}`.trim()}
+      className={`rw${state} ${className}`.trim()}
       style={{ '--rw-delay': `${delay}s`, '--rw-stagger': `${stagger}s` }}
     >
       <span className="sr-only">{fullText}</span>

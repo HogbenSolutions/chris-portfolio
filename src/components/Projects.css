@@ -19,6 +19,27 @@
 
 .project-item {
   display: flex;
+  transform-origin: 50% 100%;
+}
+
+/* Cards rise from a slight tilt as they appear */
+.project-item.reveal.is-visible {
+  animation-name: card-deal;
+}
+
+.project-item.reveal.is-visible:not(.is-quick) {
+  --fx-dur: 0.8s;
+}
+
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateY(36px) rotateX(10deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+  }
 }
 
 .project-card {
