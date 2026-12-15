@@ -71,7 +71,7 @@ function WorkCase({ project, index }) {
     <article
       ref={caseRef}
       className={`case${pinned ? ' is-pinned' : ''}${reduce ? ' is-static' : ''}`}
-      style={{ '--accent': project.accent, '--accent-ink': project.accentInk }}
+      style={{ '--accent': project.accent, '--accent-ink': project.accentInk, '--name-chars': project.name.length }}
       aria-labelledby={titleId}
     >
       <div className="case-pin">
