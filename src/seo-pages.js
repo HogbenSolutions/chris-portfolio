@@ -25,6 +25,11 @@ export const PAGES = {
     description:
       'Website hosting for £20 a month or £220 a year, with SSL, automatic backups, a contact form and priority email support.',
   },
+  '/privacy': {
+    title: 'Privacy policy | Christopher Hogben',
+    description:
+      'How Christopher Hogben (Hogben Solutions) handles the details you send through this website: what is collected, why, who sees it and your rights.',
+  },
   // One case-study page per product in the Work section
   ...Object.fromEntries(
     WORK.map((w) => [`/work/${w.slug}`, { title: `${w.name} case study | Christopher Hogben`, description: w.story.seoDescription }])

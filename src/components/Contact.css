@@ -184,6 +184,23 @@
   color: var(--accent-2);
 }
 
+.form-check-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.form-privacy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.form-privacy a {
+  color: var(--accent-2);
+}
+
 .form-group.full {
   grid-column: 1 / -1;
 }
