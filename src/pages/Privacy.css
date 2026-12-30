@@ -1,0 +1,88 @@
+.privacy-page {
+  padding: 8rem var(--gap) 5rem !important;
+}
+
+.container.privacy-body {
+  max-width: 720px;
+}
+
+.privacy-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.privacy-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.privacy-updated {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.privacy-lead {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Site-wide section padding is for the home page's full-width bands */
+.privacy-body section {
+  padding: 0;
+  margin-bottom: 2.5rem;
+}
+
+.privacy-body h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.45rem;
+  color: var(--text);
+}
+
+.privacy-body h3 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.privacy-body p,
+.privacy-body li,
+.privacy-body address {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.privacy-body p {
+  margin: 0 0 0.9rem;
+}
+
+.privacy-body ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.25rem;
+}
+
+.privacy-body li {
+  margin-bottom: 0.4rem;
+}
+
+.privacy-body address {
+  font-style: normal;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent-3);
+  background: var(--card);
+  border-radius: 0.5rem;
+}
+
+.privacy-body a {
+  color: var(--accent-2);
+  overflow-wrap: anywhere;
+}

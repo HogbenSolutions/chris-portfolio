@@ -128,8 +128,8 @@ export default function Prices() {
           <h1>Website Pricing</h1>
           <p className="sub">
             Transparent, honest pricing for every stage of your online journey.
-            All builds are bespoke - every price below is a guide based on typical
-            UK market rates for 2024&ndash;25.
+            All builds are bespoke, so every price below is a guide based on typical
+            UK market rates for <span style={{ whiteSpace: 'nowrap' }}>2026&ndash;27</span>.
           </p>
         </div>
 

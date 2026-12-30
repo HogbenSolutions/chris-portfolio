@@ -232,9 +232,17 @@ export default function Contact() {
                     {partner.name}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
+                  <small className="form-check-note">
+                    I&apos;ll pass your name, email and phone number to {partner.name}.
+                  </small>
                 </span>
               </label>
             ))}
+
+            <p className="form-privacy">
+              I&apos;ll only use your details to get back to you.{' '}
+              <a href="/privacy">Privacy policy</a>
+            </p>
 
             <button type="submit" className={`btn accent send-btn is-${sendState}`} disabled={loading}>
               <span className="send-label">

@@ -66,7 +66,6 @@ export default async (request) => {
         console.error('SendGrid email error:', emailError.message)
         console.error('SendGrid error status:', emailError.code || emailError.status)
         console.error('SendGrid full error:', JSON.stringify(emailError, null, 2))
-        console.error('API Key first 10 chars:', sgApiKey?.substring(0, 10))
         
         // Extract more user-friendly error message
         let userMessage = emailError.message
@@ -89,8 +88,6 @@ export default async (request) => {
         { status: 500, headers }
       )
     }
-
-    console.log('Contact form submission:', { name, email, tel, subject, message, introduction })
 
     return new Response(
       JSON.stringify({ success: true, message: 'Form submitted successfully' }),

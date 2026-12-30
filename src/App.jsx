@@ -13,6 +13,7 @@ import Hosting from './pages/Hosting'
 import Prices from './pages/Prices'
 import NotFound from './pages/NotFound'
 import CaseStudy from './pages/CaseStudy'
+import Privacy from './pages/Privacy'
 import { PageMeta } from './usePageMeta'
 import Cursor from './components/fx/Cursor'
 import Magnetic from './components/fx/Magnetic'
@@ -102,6 +103,7 @@ function AppContent() {
         <Route path="/" element={<><PageMeta path="/" /><MainLayout /></>} />
         <Route path="/hosting" element={<><PageMeta path="/hosting" /><Header /><Hosting /><Footer /></>} />
         <Route path="/prices" element={<><PageMeta path="/prices" /><Header /><Prices /><Footer /></>} />
+        <Route path="/privacy" element={<><PageMeta path="/privacy" /><Header /><Privacy /><Footer /></>} />
         <Route path="/work/:slug" element={<><Header /><CaseStudy /><Footer /></>} />
         <Route path="*" element={<><PageMeta path={null} /><Header /><NotFound /><Footer /></>} />
       </Routes>

@@ -77,7 +77,10 @@ export default function Footer() {
 
 
         <div className="footer-bottom">
-          <p>© {year} Christopher Hogben. All rights reserved.</p>
+          <p>
+            © {year} Christopher Hogben. All rights reserved.
+            <a className="footer-legal" href="/privacy">Privacy policy</a>
+          </p>
           <Magnetic strength={0.35}>
             <button type="button" className="to-top" onClick={toTop} aria-label="Back to top">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
